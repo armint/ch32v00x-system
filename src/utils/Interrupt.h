@@ -39,11 +39,42 @@ class BlockingSection {
    virtual ~BlockingSection();
 };
 
+namespace detail {
+#if defined(__riscv)
+// Inline, so that a build without LTO has no function call in each critical section. The WCH
+// __get_MSTATUS() and __set_MSTATUS() are not inline, and __disable_irq() has no "memory"
+// clobber, so these asm statements are also the compiler barriers of the section.
+inline uint32_t saveAndDisableInterrupts() {
+   uint32_t state;
+   asm volatile("csrr %0, mstatus" : "=r"(state) : : "memory");
+   __disable_irq();
+   asm volatile("" : : : "memory");
+   return state;
+}
+
+inline void restoreInterrupts(uint32_t state) {
+   asm volatile("csrw mstatus, %0" : : "r"(state) : "memory");
+}
+#else
+// The host tests define these.
+uint32_t saveAndDisableInterrupts();
+void restoreInterrupts(uint32_t state);
+#endif
+} // namespace detail
+
 class CriticalSection {
    uint32_t _state;
 
    public:
-   CriticalSection();
-   ~CriticalSection();
+   CriticalSection()
+      : _state(detail::saveAndDisableInterrupts()) {
+   }
+
+   ~CriticalSection() {
+      detail::restoreInterrupts(_state);
+   }
+
+   CriticalSection(const CriticalSection &) = delete;
+   CriticalSection &operator=(const CriticalSection &) = delete;
 };
 } // namespace Interrupt

@@ -48,11 +48,13 @@ void connectHandler(IRQn_Type irq, AdvancedHandler_t handler, void *arg) {
    connectedHandler[irq] = handler;
    connectedArg[irq] = arg;
 }
-CriticalSection::CriticalSection()
-   : _state(0) {
+namespace detail {
+uint32_t saveAndDisableInterrupts() {
+   return 0;
 }
-CriticalSection::~CriticalSection() {
+void restoreInterrupts(uint32_t) {
 }
+} // namespace detail
 } // namespace Interrupt
 
 namespace {
