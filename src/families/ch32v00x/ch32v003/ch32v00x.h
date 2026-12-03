@@ -1,3 +1,4 @@
+// clang-format off
 /********************************** (C) COPYRIGHT  *******************************
  * File Name          : ch32v00x.h
  * Author             : WCH
@@ -6,9 +7,12 @@
  * Description        : CH32V003 Device Peripheral Access Layer Header File.
  *********************************************************************************
  * Copyright (c) 2021 Nanjing Qinheng Microelectronics Co., Ltd.
+ * SPDX-License-Identifier: Apache-2.0
+ * Modified: reformatted with clang-format and adapted for ch32v00x-system. See THIRD_PARTY.md.
  * Attention: This software (modified or not) and binary are used for
  * microcontroller manufactured by Nanjing Qinheng Microelectronics.
  *******************************************************************************/
+// clang-format on
 #ifndef __CH32V00x_H
 #define __CH32V00x_H
 
