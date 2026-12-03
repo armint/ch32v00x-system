@@ -1,3 +1,4 @@
+// clang-format off
 /********************************** (C) COPYRIGHT  *******************************
  * File Name          : core_riscv.h
  * Author             : WCH
@@ -6,9 +7,11 @@
  * Description        : RISC-V V2 Core Peripheral Access Layer Header File for CH32V00X
  *********************************************************************************
  * Copyright (c) 2021 Nanjing Qinheng Microelectronics Co., Ltd.
+ * Modified: reformatted with clang-format and adapted for ch32v00x-system. See THIRD_PARTY.md.
  * Attention: This software (modified or not) and binary are used for
  * microcontroller manufactured by Nanjing Qinheng Microelectronics.
  *******************************************************************************/
+// clang-format on
 #ifndef __CORE_RISCV_H__
 #define __CORE_RISCV_H__
 

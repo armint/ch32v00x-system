@@ -1,3 +1,4 @@
+// clang-format off
 /********************************** (C) COPYRIGHT *******************************
  * File Name          : system_ch32v20x.c
  * Author             : WCH
@@ -8,9 +9,11 @@
  *                      For HSE = 8Mhz (other CH32V203x)
  *********************************************************************************
  * Copyright (c) 2021 Nanjing Qinheng Microelectronics Co., Ltd.
+ * Modified: reformatted with clang-format and adapted for ch32v00x-system. See THIRD_PARTY.md.
  * Attention: This software (modified or not) and binary are used for
  * microcontroller manufactured by Nanjing Qinheng Microelectronics.
  *******************************************************************************/
+// clang-format on
 #include <wch_device.h>
 #if defined(CH32V20x_D8W) || defined(CH32V20x_D8) || defined(CH32V20x_D6)
 uint32_t SystemCoreClock = HSI_VALUE;

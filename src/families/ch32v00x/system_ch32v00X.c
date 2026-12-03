@@ -1,10 +1,16 @@
-/********************************** (C) COPYRIGHT
- ******************************** File Name          : system_ch32v00X.c Author
- *: WCH Version            : V1.0.0 Date               : 2024/11/04 Description
- *: CH32V00x Device Peripheral Access Layer System Source File. Copyright (c)
- *2021 Nanjing Qinheng Microelectronics Co., Ltd. SPDX-License-Identifier:
- *Apache-2.0
- *********************************************************************************/
+// clang-format off
+/********************************** (C) COPYRIGHT *******************************
+ * File Name          : system_ch32v00X.c
+ * Author             : WCH
+ * Version            : V1.0.0
+ * Date               : 2024/11/04
+ * Description        : CH32V00x Device Peripheral Access Layer System Source File.
+ *********************************************************************************
+ * Copyright (c) 2021 Nanjing Qinheng Microelectronics Co., Ltd.
+ * SPDX-License-Identifier: Apache-2.0
+ * Modified: reformatted with clang-format and adapted for ch32v00x-system. See THIRD_PARTY.md.
+ *******************************************************************************/
+// clang-format on
 #include <wch_device.h>
 #if defined(CH32V006) || defined(CH32V002) || defined(CH32V003)
 uint32_t SystemCoreClock = HSI_VALUE;
