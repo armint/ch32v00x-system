@@ -2,7 +2,8 @@
 
 ch32v00x-system uses the MIT license (see [LICENSE](LICENSE)). The MIT license
 applies to the files that Armin van der Togt wrote. It does not apply to the
-files in this list. Each of these files keeps its own copyright and license.
+files in this list. Each of these files keeps its own copyright. A file has a
+license only if the file or this list states one.
 
 ## WCH device files
 
