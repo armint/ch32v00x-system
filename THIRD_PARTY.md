@@ -21,10 +21,11 @@ software, modified or not, is for microcontrollers made by WCH. WCH states
 no license for these files. They are not covered by the MIT license of this
 repository. Ask WCH for the terms before you use them in another way.
 
-Each file has a `Modified:` line in its header. Apache License 2.0, section
-4(b), requires such a notice for `system_ch32v00X.c`. All files were
-reformatted with clang-format. The files marked "adapted" have more changes.
-The list of changes comes from the Git history.
+Each file has a `Modified:` line in its header. The line records the changes
+to the file. Apache License 2.0, section 4(b), requires it for
+`system_ch32v00X.c`. The other files have it for the same purpose. All files
+were reformatted with clang-format. The files marked "adapted" have more
+changes. The list of changes comes from the Git history.
 
 | File | Change |
 |------|--------|
@@ -53,7 +54,7 @@ The header comments of these files sit between `// clang-format off` and
 | `cmake/ClangFormat.cmake` | Tomas Zeman | Boost Software License 1.0 |
 | `svd/CMSIS-SVD.xsd` | Arm Limited | Apache-2.0 |
 
-The file headers hold the full license text of each file.
+The file headers hold the license notice of each file.
 
 ## Files without a license statement
 

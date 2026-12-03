@@ -119,4 +119,4 @@ Use a commit of `main` in your submodule.
 ch32v00x-system uses the MIT license. See [LICENSE](LICENSE).
 Some files come from other authors, for example the WCH device headers.
 They keep their own copyright and license.
-[THIRD_PARTY.md](THIRD_PARTY.md) lists each of these files with its license.
+[THIRD_PARTY.md](THIRD_PARTY.md) lists each of these files and its license, if the file states one.
