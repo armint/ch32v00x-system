@@ -7,7 +7,6 @@
  * Description        : RISC-V V2 Core Peripheral Access Layer Source File for CH32V00X
  *********************************************************************************
  * Copyright (c) 2021 Nanjing Qinheng Microelectronics Co., Ltd.
- * SPDX-License-Identifier: Apache-2.0
  * Modified: reformatted with clang-format.
  * Attention: This software (modified or not) and binary are used for
  * microcontroller manufactured by Nanjing Qinheng Microelectronics.

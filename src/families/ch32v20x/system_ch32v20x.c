@@ -9,7 +9,6 @@
  *                      For HSE = 8Mhz (other CH32V203x)
  *********************************************************************************
  * Copyright (c) 2021 Nanjing Qinheng Microelectronics Co., Ltd.
- * SPDX-License-Identifier: Apache-2.0
  * Modified: reformatted with clang-format and adapted for ch32v00x-system. See THIRD_PARTY.md.
  * Attention: This software (modified or not) and binary are used for
  * microcontroller manufactured by Nanjing Qinheng Microelectronics.

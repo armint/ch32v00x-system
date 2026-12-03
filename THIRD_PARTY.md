@@ -4,22 +4,25 @@ ch32v00x-system uses the MIT license (see [LICENSE](LICENSE)). The MIT license
 applies to the files that Armin van der Togt wrote. It does not apply to the
 files in this list. Each of these files keeps its own copyright and license.
 
-## WCH device files (Apache-2.0)
+## WCH device files
 
 Copyright (c) 2021 Nanjing Qinheng Microelectronics Co., Ltd. (WCH).
 The files come from the WCH example packages (EVT) in the
 [openwch](https://github.com/openwch) repositories.
 
-WCH states `SPDX-License-Identifier: Apache-2.0` in `system_ch32v00X.c` and in
-other files of the same packages. The WCH repositories have no `LICENSE` file.
-The older versions of the other files in the list have only the WCH copyright
-notice and an "Attention" notice. This repository treats all files in the list
-as Apache-2.0. It added the `SPDX-License-Identifier: Apache-2.0` line to
-their headers. The "Attention" notice of WCH stays in the headers where it
-was. It says that the software is for microcontrollers made by WCH.
+The openwch repositories have no `LICENSE` file. Only one file in this list
+states a license. It is `src/families/ch32v00x/system_ch32v00X.c`, which has
+`SPDX-License-Identifier: Apache-2.0` in its header. The MIT license of this
+repository does not apply to it.
 
-Apache License 2.0, section 4(b), requires a notice for each changed file.
-Each header has a `Modified:` line for this purpose. All files were
+The other files in this list have the WCH copyright notice and the WCH
+"Attention" notice in their headers. The "Attention" notice says that the
+software, modified or not, is for microcontrollers made by WCH. WCH states
+no license for these files. They are not covered by the MIT license of this
+repository. Ask WCH for the terms before you use them in another way.
+
+Each file has a `Modified:` line in its header. Apache License 2.0, section
+4(b), requires such a notice for `system_ch32v00X.c`. All files were
 reformatted with clang-format. The files marked "adapted" have more changes.
 The list of changes comes from the Git history.
 
