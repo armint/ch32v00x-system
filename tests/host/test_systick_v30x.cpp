@@ -20,11 +20,13 @@ SysTick_Type hostSysTick;
 extern "C" void SysTick_Handler(void);
 
 namespace Interrupt {
-CriticalSection::CriticalSection()
-   : _state(0) {
+namespace detail {
+uint32_t saveAndDisableInterrupts() {
+   return 0;
 }
-CriticalSection::~CriticalSection() {
+void restoreInterrupts(uint32_t) {
 }
+} // namespace detail
 } // namespace Interrupt
 
 namespace {

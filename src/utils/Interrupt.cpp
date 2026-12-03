@@ -94,16 +94,4 @@ BlockingSection::~BlockingSection() {
       NVIC_EnableIRQ(static_cast<IRQn_Type>(irqn));
    }
 }
-
-CriticalSection::CriticalSection() {
-   // Read the current mstatus, to be later restored
-   _state = __get_MSTATUS();
-   // Disable all interrupts
-   __disable_irq();
-}
-
-CriticalSection::~CriticalSection() {
-   // Restore mstatus to the saved value
-   __set_MSTATUS(_state);
-}
 }; // namespace Interrupt
