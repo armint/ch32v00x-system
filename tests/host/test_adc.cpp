@@ -1,7 +1,7 @@
-// Host tests for the CH32V30x ADC driver (src/families/ch32v30x/Adc):
+// Host tests for the CH32V20x and CH32V30x ADC driver (src/families/ch32v20x-v30x/Adc):
 // the sequence registers, the sample time registers, the prescaler, the clock
 // and reset bits of ADC1 and ADC2, configureClock() and the trigger. The registers are host
-// memory (stub <wch_device.h> in stubs-adc-v30x/). Only the refusal of
+// memory (stub <wch_device.h> in stubs-adc-v20x-v30x/). Only the refusal of
 // calibrate() on an ADC that is off is tested: the fake has no hardware that
 // clears RSTCAL and CAL, and no conversion.
 
@@ -124,7 +124,7 @@ int main() {
    CHECK(raw == 0);
 
    if(failures == 0) {
-      std::printf("adc-v30x: all checks passed\n");
+      std::printf("%s: all checks passed\n", TEST_NAME);
    }
    return failures;
 }

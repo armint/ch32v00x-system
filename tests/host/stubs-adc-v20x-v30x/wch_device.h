@@ -1,9 +1,9 @@
 #pragma once
 
-// Host stand-in for <wch_device.h> of CH32V30X for the ADC driver
-// (src/families/ch32v30x/Adc.h). The ADC register block and the
-// bits are copies from src/families/ch32v30x/ch32v30x.h. The registers are plain
-// host memory that test_adc_v30x.cpp defines, so a register holds the last
+// Host stand-in for <wch_device.h> of CH32V20X and CH32V30X for the ADC driver
+// (src/families/ch32v20x-v30x/Adc.h). The ADC register block and the bits are
+// copies from src/families/ch32v30x/ch32v30x.h. ch32v20x.h has the same values.
+// The registers are plain host memory that test_adc.cpp defines, so a register holds the last
 // written value. The fake models no conversion and no calibration.
 
 #include <stddef.h>
