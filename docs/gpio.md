@@ -11,7 +11,7 @@ This page lists the GPIO APIs of the library and the families that have them.
 | `Exti` (short API: `enableInterrupt()`, `setRisingEdge()`, ...) | `peripherals/Exti.h` | yes | no | no |
 | `Exti` (full API: `TriggerEdge`, `Port`, `setPortForExtiLine()`, `configureExtiInterrupt()`, `isInterruptPending()`, ...) | `peripherals/Exti.h` | no | yes | yes |
 | `GpioInterrupt` | `utils/GpioInterrupt.h` | no | yes | yes |
-| `hw::Afio` | `Afio.h` | no | yes | yes |
+| `hw::Afio` | `Afio.h` | yes (other functions) | yes | yes |
 
 ## GpioPin and FastPin
 
@@ -42,6 +42,21 @@ PA15, PB3 and PB4 are GPIO after reset.
 
 `remapUsart1()` does not change `AFIO_PCFR2.USART1_RM1` (reset value 0). The
 CH32V30X has more USART1 pin sets than the two that this function selects.
+
+## Afio (CH32V00X)
+
+`hw::Afio` of CH32V00X has `setSwjConfig()`, `setRemap()` and
+`remapUsart1()`. All functions turn on the AFIO clock. Use `setRemap()` with
+the `AFIO_PCFR1_*` macros of the device header for the other fields.
+
+`setSwjConfig()` sets the debug port. `SwjConfig::Disabled` turns SWD off and
+frees PD1. A debugger cannot connect then.
+
+The `AFIO_PCFR1` fields of CH32V003 are different from the fields of CH32V002
+and CH32V006. `remapUsart1()` takes a `Usart1Remap` value. The value names
+the TX and RX pins, for example `TxPC0RxPC1`. CH32V003 has 4 USART1 pin sets.
+CH32V002 and CH32V006 have 10 pin sets. `TxPC0RxPC1` and `TxPD0RxPD1` exist on
+all three chips. Some pin sets use PD1. PD1 is also SWIO, the debug pin.
 
 ## Exti (CH32V20X and CH32V30X)
 
