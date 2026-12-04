@@ -4,7 +4,7 @@
 #include <wch_device.h>
 
 /**
- * ADC of the CH32V20x and CH32V30x (the same registers). ADC1 and ADC2 have the same registers. The internal
+ * ADC of the CH32V20x and CH32V30x. ADC1 and ADC2 have the same registers. The internal
  * channels (temperature sensor on 16, Vrefint on 17) belong to ADC1.
  * Include <Adc.h>.
  *
