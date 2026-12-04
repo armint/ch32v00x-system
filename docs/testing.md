@@ -157,15 +157,14 @@ The image does not test the USB driver.
 
 ## Continuous integration
 
-The file `.gitlab-ci.yml` defines the GitLab pipeline. All jobs run in the
-`build` stage. The build jobs use the builder image that `.gitlab-ci.yml`
-names. The image has the RISC-V toolchain. Each build job looks for
+The workflow `.github/workflows/ci.yml` defines the GitHub Actions jobs.
+The build jobs use the builder image that the workflow names. The image has
+the RISC-V toolchain. Each build job looks for
 `riscv-none-elf-gcc` with `command -v`. The job fails if the tool is missing.
 
 | Job | What it does |
 |---|---|
-| `build` | Builds the `ch32v00x-system` library at C++23 for CH32V003, CH32V006, CH32V20X and CH32V30X. The job fails if CMake fetches span-compat. |
-| `build-cpp17` | Builds the same four devices at C++17. The job fails if CMake does not use `span_compat::span`. |
+| `build` | Builds the `ch32v00x-system` library for CH32V003, CH32V006, CH32V20X and CH32V30X, at C++23 and at C++17. At C++23, the job fails if CMake fetches span-compat. At C++17, the job fails if CMake does not use `span_compat::span`. |
 | `host-tests` | Runs the host tests from `tests/host` with the native compiler. |
 | `build-v307-test-image` | Links the [CH32V307 test image](#test-images) and checks the address of the vector table and that `.sbss` is inside `.bss`. |
 
