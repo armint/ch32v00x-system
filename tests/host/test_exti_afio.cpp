@@ -1,31 +1,24 @@
-// Host tests for Afio and Exti of CH32V20X and CH32V30X: the register
-// writes. With TEST_GPIO_INTERRUPT (CH32V30X), also GpioInterrupt: the
-// dispatch from the interrupt to the handler of a pin. A remap that the stub
+// Host tests for Afio, Exti and GpioInterrupt of CH32V20X and CH32V30X: the
+// register writes, and the dispatch from the interrupt to the handler of a pin. A remap that the stub
 // <wch_device.h> of the family does not define is not tested.
 
 #include "check.h"
 #include "peripherals/Exti.h"
-#if defined(TEST_GPIO_INTERRUPT)
 #include "utils/GpioInterrupt.h"
-#endif
 
 #include <Afio.h>
 
 bool hostNvicEnabled[64];
-#if defined(TEST_GPIO_INTERRUPT)
 int hostNvicClearPendingCalls = 0;
-#endif
 GPIO_TypeDef hostGpio[5];
 RCC_TypeDef hostRcc;
 AFIO_TypeDef hostAfio;
 EXTI_TypeDef hostExti;
 
 namespace {
-#if defined(TEST_GPIO_INTERRUPT)
 // The test side of utils/Interrupt.h: the connected handler of each IRQ.
 Interrupt::AdvancedHandler_t connectedHandler[64];
 void *connectedArg[64];
-#endif
 
 void resetRegisters() {
    hostRcc = {};
@@ -36,7 +29,6 @@ void resetRegisters() {
    }
 }
 
-#if defined(TEST_GPIO_INTERRUPT)
 // Runs the interrupt entry of the IRQ, like the vector table does.
 void fire(IRQn_Type irq) {
    connectedHandler[irq](connectedArg[irq]);
@@ -50,16 +42,13 @@ void handlerA(void *) {
 void handlerB(void *) {
    ++callsB;
 }
-#endif
 } // namespace
 
 namespace Interrupt {
-#if defined(TEST_GPIO_INTERRUPT)
 void connectHandler(IRQn_Type irq, AdvancedHandler_t handler, void *arg) {
    connectedHandler[irq] = handler;
    connectedArg[irq] = arg;
 }
-#endif
 namespace detail {
 uint32_t saveAndDisableInterrupts() {
    return 0;
@@ -196,7 +185,6 @@ void testExtiRegisters() {
    CHECK(static_cast<int>(Exti::getExtiIRQnForGPIOLine(16)) == -15);
 }
 
-#if defined(TEST_GPIO_INTERRUPT)
 void testGpioInterrupt() {
    resetRegisters();
    callsA = callsB = 0;
@@ -246,7 +234,6 @@ void testGpioInterrupt() {
    // No PFIC pending clear in connect, dispatch or disconnect.
    CHECK(hostNvicClearPendingCalls == 0);
 }
-#endif
 
 } // namespace
 
@@ -254,9 +241,7 @@ int main() {
    testAfio();
    testExtiPort();
    testExtiRegisters();
-#if defined(TEST_GPIO_INTERRUPT)
    testGpioInterrupt();
-#endif
    if(failures == 0) {
       std::puts("PASS");
    }

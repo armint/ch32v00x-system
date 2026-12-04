@@ -41,8 +41,8 @@ On CH32V00X, it checks that the reserved word after `CFGLR` stays the same.
 `test-exti-afio-v30x` tests `hw::Afio`, `Exti` and `GpioInterrupt` of CH32V30X
 (see [GPIO, AFIO and EXTI](gpio.md)). `test-exti-afio-v20x` compiles the same
 file `test_exti_afio.cpp` with the CH32V20X stubs (`stubs-v20x`). It tests
-`hw::Afio` and `Exti` without `remapSpi3()`, `remapUsart7()`, port E and
-`GpioInterrupt`. The tests check these items:
+`hw::Afio`, `Exti` and `GpioInterrupt` without `remapSpi3()`, `remapUsart7()`
+and port E. The tests check these items:
 
 - The `AFIO_PCFR1` writes of the remap functions and of `setSwjConfig()`.
   Other fields stay the same.
@@ -50,7 +50,7 @@ file `test_exti_afio.cpp` with the CH32V20X stubs (`stubs-v20x`). It tests
 - The `AFIO_EXTICRx` register and the 4-bit field of each line.
   A line of 16 or more writes nothing.
 - The `RTENR` and `FTENR` bits of each trigger edge, the `INTENR` and `EVENR` bits, and the `INTFR` write that clears one flag.
-- `GpioInterrupt` (CH32V30X only): the routing, the edge and the enable bits of a connected pin.
+- `GpioInterrupt`: the routing, the edge and the enable bits of a connected pin.
   A second port on the same line number is refused.
   The dispatch code calls the handler of the pending line only, and not the handler of a masked line.
   The dispatch code does not clear the flag of a masked line. `GpioInterrupt` does not clear a PFIC pending bit.
