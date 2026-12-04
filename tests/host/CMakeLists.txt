@@ -97,12 +97,13 @@ add_test(NAME adc-v30x COMMAND test-adc-v30x)
 # functions that it declares.
 add_executable(test-exti-afio-v30x
         test_exti_afio_v30x.cpp
-        ${_src}/families/ch32v30x/Afio.cpp
-        ${_src}/families/ch32v30x/Exti_V30x.cpp
+        ${_src}/families/ch32v20x-v30x/Afio.cpp
+        ${_src}/families/ch32v20x-v30x/Exti_V30x.cpp
         ${_src}/families/ch32v30x/GpioInterrupt.cpp)
 target_include_directories(test-exti-afio-v30x PRIVATE
         ${CMAKE_CURRENT_SOURCE_DIR}/stubs-exti-v30x
         ${CMAKE_CURRENT_SOURCE_DIR}
+        ${_src}/families/ch32v20x-v30x
         ${_src}/families/ch32v30x
         ${_src})
 target_compile_options(test-exti-afio-v30x PRIVATE -Wall -Wextra -Werror)

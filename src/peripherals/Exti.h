@@ -2,9 +2,9 @@
 #pragma once
 #include <wch_device.h>
 
-// CH32V30X has the full Exti API (TriggerEdge, Port, ...). Its
-// family directory holds Exti_V30x.h. The other families have the short
-// API below.
+// CH32V20X and CH32V30X have the full Exti API (TriggerEdge, Port, ...).
+// Their shared directory src/families/ch32v20x-v30x holds Exti_V30x.h.
+// CH32V00X has the short API below.
 #if __has_include("Exti_V30x.h")
 #include "Exti_V30x.h"
 #else

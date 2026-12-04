@@ -8,10 +8,10 @@ This page lists the GPIO APIs of the library and the families that have them.
 |---|---|---|---|---|
 | `hw::GpioPin` | `peripherals/GpioPin.h` | yes | yes | yes |
 | `hw::FastPin` | `peripherals/FastPin.h` | yes (pins 0 to 7) | yes | yes |
-| `Exti` (short API: `enableInterrupt()`, `setRisingEdge()`, ...) | `peripherals/Exti.h` | yes | yes | no |
-| `Exti` (full API: `TriggerEdge`, `Port`, `setPortForExtiLine()`, `configureExtiInterrupt()`, `isInterruptPending()`, ...) | `peripherals/Exti.h` | no | no | yes |
+| `Exti` (short API: `enableInterrupt()`, `setRisingEdge()`, ...) | `peripherals/Exti.h` | yes | no | no |
+| `Exti` (full API: `TriggerEdge`, `Port`, `setPortForExtiLine()`, `configureExtiInterrupt()`, `isInterruptPending()`, ...) | `peripherals/Exti.h` | no | yes | yes |
 | `GpioInterrupt` | `utils/GpioInterrupt.h` | no | no | yes |
-| `hw::Afio` | `Afio.h` | no | no | yes |
+| `hw::Afio` | `Afio.h` | no | yes | yes |
 
 ## GpioPin and FastPin
 
@@ -19,7 +19,10 @@ Each pin has one 4-bit field in `CFGLR`
 (pins 0 to 7) or `CFGHR` (pins 8 to 15). The encoding is in
 `peripherals/GpioConfig.h`. CH32V00X ports have pins 0 to 7 only.
 
-## Afio (CH32V30X)
+CH32V20X and CH32V30X have the same AFIO and EXTI registers. The `Afio` and
+`Exti` code of the two families is in `src/families/ch32v20x-v30x/`.
+
+## Afio (CH32V20X and CH32V30X)
 
 `hw::Afio` selects the remapped pin sets in `AFIO_PCFR1` and `AFIO_PCFR2`. All
 functions turn on the AFIO clock. The functions are `remapSpi1()`,
@@ -28,17 +31,24 @@ functions turn on the AFIO clock. The functions are `remapSpi1()`,
 `setRemap()` for other fields of `AFIO_PCFR1`, and `setRemap2()` for other
 fields of `AFIO_PCFR2`.
 
+The CH32V20X device header has no `AFIO_PCFR1_SPI3_REMAP` and no
+`AFIO_PCFR2_USART7_REMAP`. Thus `remapSpi3()` and `remapUsart7()` do not
+exist on CH32V20X.
+
 `setSwjConfig()` sets the debug port. `SwjConfig::Disabled` turns SWD off and
 frees PA13 and PA14. A debugger cannot connect then. The chip has no JTAG port:
 PA15, PB3 and PB4 are GPIO after reset.
 
 `remapUsart1()` does not change `AFIO_PCFR2.USART1_RM1` (reset value 0). The
-chip has more USART1 pin sets than the two that this function selects.
+CH32V30X has more USART1 pin sets than the two that this function selects.
 
-## Exti and GpioInterrupt (CH32V30X)
+## Exti (CH32V20X and CH32V30X)
 
 `Exti` has the GPIO lines 0 to 15. The lines above 15 (PVD, RTC alarm, USB
-wake-up and Ethernet wake-up) have no name yet.
+wake-up and Ethernet wake-up) have no name yet. CH32V20X has no port E.
+On CH32V20X, `getPortFromGPIO()` does not return `Port::E`.
+
+## GpioInterrupt (CH32V30X)
 
 `GpioInterrupt::connectHandler()` does these steps for a pin:
 
