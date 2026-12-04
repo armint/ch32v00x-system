@@ -10,7 +10,7 @@ Only the `CH32V30X` family has this driver.
 The driver works on single packets. It does not process standard requests
 or descriptors. A USB stack above the driver does this work, for example
 the `art::usb::Device` class of
-[libArT](https://gitlab.vandertogt.org/embedded-libraries/libart).
+[libArT](https://github.com/armint/libart).
 
 The shared header `src/peripherals/UsbDeviceTypes.h` has the types of the
 interface (`hw::usb::Event`, `hw::usb::EndpointType` and the endpoint address
@@ -101,7 +101,7 @@ before `armOut()` waits in its buffer, and `armOut()` reports it.
 
 ## Example
 
-The [`usb-loopback`](https://gitlab.vandertogt.org/riscv/ch32v00x-examples/-/tree/main/examples/usb-loopback) example of ch32v00x-examples uses the driver on a
+The [`usb-loopback`](https://github.com/armint/ch32v00x-examples/tree/main/examples/usb-loopback) example of ch32v00x-examples uses the driver on a
 CH32V307 board. It enumerates with a vendor interface named
 `CMSIS-DAP v2` and sends each bulk OUT packet back on the bulk IN
 endpoint. Its README gives the build and test steps.

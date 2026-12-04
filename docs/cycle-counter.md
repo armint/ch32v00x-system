@@ -56,5 +56,5 @@ all applications, so the library does not do this.
 ## Example
 
 The `cycle-counter` example of
-[ch32v00x-examples](https://gitlab.vandertogt.org/riscv/ch32v00x-examples)
+[ch32v00x-examples](https://github.com/armint/ch32v00x-examples)
 compares `count()` with `delaymS()`. It prints the measured core clock.

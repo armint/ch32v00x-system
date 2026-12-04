@@ -24,8 +24,8 @@ It gives these projects one C++ interface to the hardware:
   function that does a different job has a different name.
 
 Higher layers are not in this library. The stream classes that connect
-[libArT](https://gitlab.vandertogt.org/embedded-libraries/libart) to this
-library are in [ch32v00x-art](https://gitlab.vandertogt.org/riscv/ch32v00x-art).
+[libArT](https://github.com/armint/libart) to this
+library are in [ch32v00x-art](https://github.com/armint/ch32v00x-art).
 
 ## Supported chips
 
@@ -43,7 +43,7 @@ The baud rate uses the APB prescaler (`Rcc::getAPB2Clock()` and `Rcc::getAPBCloc
 The USB device driver `hw::UsbDevice` uses the USBHS controller (see [USB device driver](docs/usb.md)).
 The `Adc` driver supports ADC1 and ADC2. Include `<Adc.h>` (see [ADC](docs/adc.md)).
 The `Dma` driver supports DMA1 and, on CH32V30X, DMA2 (see [DMA driver](docs/dma.md)). The `hw::Timer` driver supports TIM1 to TIM10 (see [Timer driver](docs/timer.md)). The `hw::Spi` driver supports SPI1 to SPI3 (see [SPI driver](docs/spi.md)).
-The [ch32v00x-examples](https://gitlab.vandertogt.org/riscv/ch32v00x-examples) repository shows the drivers on the YD-CH32V307VCT6 board.
+The [ch32v00x-examples](https://github.com/armint/ch32v00x-examples) repository shows the drivers on the YD-CH32V307VCT6 board.
 The family list is in [Chip families](docs/families.md).
 
 ## Drivers
