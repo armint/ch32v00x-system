@@ -3,13 +3,15 @@
 #include <stdint.h>
 #include <wch_device.h>
 
-// Alternate-function remap and debug port of CH32V30X. A peripheral has a default pin set
+// Alternate-function remap and debug port of CH32V20X and CH32V30X. A peripheral has a default pin set
 // and one or more remapped pin sets, selected in AFIO_PCFR1 and AFIO_PCFR2. All
 // functions enable the AFIO clock themselves.
 //
 // Some remaps need a larger package, and some remaps exist on some chips of
 // the family only (see the notes of AFIO_PCFR1 and AFIO_PCFR2 in the reference
-// manual).
+// manual). A remap function that the device header of the family does not
+// support is not declared, for example remapSpi3() and remapUsart7() on
+// CH32V20X.
 
 namespace hw::Afio {
 
@@ -44,17 +46,19 @@ inline void remapSpi1(bool remap) {
    setRemap(AFIO_PCFR1_SPI1_REMAP, remap ? AFIO_PCFR1_SPI1_REMAP : 0);
 }
 
+#if defined(AFIO_PCFR1_SPI3_REMAP)
 // SPI3: NSS/SCK/MISO/MOSI on PA15/PB3/PB4/PB5 (default) or PA4/PC10/PC11/PC12.
 inline void remapSpi3(bool remap) {
    setRemap(AFIO_PCFR1_SPI3_REMAP, remap ? AFIO_PCFR1_SPI3_REMAP : 0);
 }
+#endif
 
 // I2C1: SCL/SDA on PB6/PB7 (default) or PB8/PB9.
 inline void remapI2c1(bool remap) {
    setRemap(AFIO_PCFR1_I2C1_REMAP, remap ? AFIO_PCFR1_I2C1_REMAP : 0);
 }
 
-// USART1: TX/RX on PA9/PA10 (default) or PB6/PB7. The chip has more USART1
+// USART1: TX/RX on PA9/PA10 (default) or PB6/PB7. CH32V30X has more USART1
 // maps (AFIO_PCFR2.USART1_RM1). This function does not change that bit
 // (reset value 0).
 inline void remapUsart1(bool remap) {
@@ -108,6 +112,7 @@ inline void remapTim3(Tim3Remap remap) {
    setRemap(AFIO_PCFR1_TIM3_REMAP, static_cast<uint32_t>(remap));
 }
 
+#if defined(AFIO_PCFR2_USART7_REMAP)
 // UART7 (AFIO_PCFR2.USART7_RM). Packages with fewer than 64 pins have no
 // UART7 remap.
 enum class Usart7Remap : uint32_t {
@@ -122,5 +127,6 @@ enum class Usart7Remap : uint32_t {
 inline void remapUsart7(Usart7Remap remap) {
    setRemap2(AFIO_PCFR2_USART7_REMAP, static_cast<uint32_t>(remap));
 }
+#endif
 
 } // namespace hw::Afio

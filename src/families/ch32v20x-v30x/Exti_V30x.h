@@ -5,9 +5,10 @@
 #include <stdint.h>
 #include <wch_device.h>
 
-// EXTI of CH32V30X, used by GpioInterrupt. Exti.h includes this file.
+// EXTI of CH32V20X and CH32V30X, used by GpioInterrupt. Exti.h includes this file.
 // Only the GPIO lines 0 to 15 are here. Lines 16 and up (PVD, RTC alarm,
 // USB wake-up, Ethernet wake-up) have no port routing and no name yet.
+// CH32V20X has no port E: getPortFromGPIO() never returns Port::E there.
 
 namespace Exti {
 
@@ -123,9 +124,11 @@ inline Port getPortFromGPIO(GPIO_TypeDef *const gpio) {
    if(gpio == GPIOD) {
       return Port::D;
    }
+#if defined(GPIOE)
    if(gpio == GPIOE) {
       return Port::E;
    }
+#endif
    return Port::Undefined;
 }
 

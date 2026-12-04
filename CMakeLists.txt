@@ -41,6 +41,11 @@ set(FAMILY_DIR "${PROJECT_SOURCE_DIR}/src/families/${FAMILY_LOWER}")
 if (NOT IS_DIRECTORY "${FAMILY_DIR}")
     message(FATAL_ERROR "No source directory for ${CH32_FAMILY}: ${FAMILY_DIR}")
 endif ()
+# Drivers that CH32V20X and CH32V30X share (the same register layout).
+set(FAMILY_DIRS "${FAMILY_DIR}")
+if (CH32_FAMILY MATCHES "^(CH32V20X|CH32V30X)$")
+    list(APPEND FAMILY_DIRS "${PROJECT_SOURCE_DIR}/src/families/ch32v20x-v30x")
+endif ()
 
 # Gather all project sources, then take the family files out and add back
 # only the files of the selected family.
@@ -53,11 +58,10 @@ file(GLOB_RECURSE ALL_FAMILY_SOURCES
         "${PROJECT_SOURCE_DIR}/src/families/*.cpp"
 )
 list(REMOVE_ITEM PROJECT_SOURCES ${ALL_FAMILY_SOURCES})
-file(GLOB_RECURSE ACTIVE_FAMILY_SOURCES
-        "${FAMILY_DIR}/*.c"
-        "${FAMILY_DIR}/*.cpp"
-)
-list(APPEND PROJECT_SOURCES ${ACTIVE_FAMILY_SOURCES})
+foreach (dir ${FAMILY_DIRS})
+    file(GLOB_RECURSE ACTIVE_FAMILY_SOURCES "${dir}/*.c" "${dir}/*.cpp")
+    list(APPEND PROJECT_SOURCES ${ACTIVE_FAMILY_SOURCES})
+endforeach ()
 
 # Shared drivers that are not ported to CH32V30x yet. Remove an entry when its
 # port exists in src/families/ch32v30x/.
@@ -112,7 +116,7 @@ endif ()
 target_include_directories(
         ch32v00x-system
         PUBLIC $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/src>
-        $<BUILD_INTERFACE:${FAMILY_DIR}>
+        "$<BUILD_INTERFACE:${FAMILY_DIRS}>"
         )
 
 target_compile_features(ch32v00x-system PUBLIC cxx_std_17)
@@ -187,8 +191,10 @@ install(DIRECTORY src/ DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}
         PATTERN "families" EXCLUDE
         # Sources only; exclude it so the install has no empty directory.
         PATTERN "bare-metal" EXCLUDE)
-install(DIRECTORY ${FAMILY_DIR}/ DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}
-        FILES_MATCHING PATTERN "*.h")
+foreach (dir ${FAMILY_DIRS})
+    install(DIRECTORY ${dir}/ DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}
+            FILES_MATCHING PATTERN "*.h")
+endforeach ()
 
 # Generate a Config file so consumers can `find_package(ch32v00x-system)`
 include(CMakePackageConfigHelpers)

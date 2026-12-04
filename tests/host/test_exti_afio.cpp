@@ -1,23 +1,31 @@
-// Host tests for the CH32V30X Afio, Exti and GpioInterrupt: the register
-// writes, and the dispatch from the interrupt to the handler of a pin.
+// Host tests for Afio and Exti of CH32V20X and CH32V30X: the register
+// writes. With TEST_GPIO_INTERRUPT (CH32V30X), also GpioInterrupt: the
+// dispatch from the interrupt to the handler of a pin. A remap that the stub
+// <wch_device.h> of the family does not define is not tested.
 
 #include "check.h"
 #include "peripherals/Exti.h"
+#if defined(TEST_GPIO_INTERRUPT)
 #include "utils/GpioInterrupt.h"
+#endif
 
 #include <Afio.h>
 
 bool hostNvicEnabled[64];
+#if defined(TEST_GPIO_INTERRUPT)
 int hostNvicClearPendingCalls = 0;
+#endif
 GPIO_TypeDef hostGpio[5];
 RCC_TypeDef hostRcc;
 AFIO_TypeDef hostAfio;
 EXTI_TypeDef hostExti;
 
-// The test side of utils/Interrupt.h: the connected handler of each IRQ.
 namespace {
+#if defined(TEST_GPIO_INTERRUPT)
+// The test side of utils/Interrupt.h: the connected handler of each IRQ.
 Interrupt::AdvancedHandler_t connectedHandler[64];
 void *connectedArg[64];
+#endif
 
 void resetRegisters() {
    hostRcc = {};
@@ -28,6 +36,7 @@ void resetRegisters() {
    }
 }
 
+#if defined(TEST_GPIO_INTERRUPT)
 // Runs the interrupt entry of the IRQ, like the vector table does.
 void fire(IRQn_Type irq) {
    connectedHandler[irq](connectedArg[irq]);
@@ -41,13 +50,16 @@ void handlerA(void *) {
 void handlerB(void *) {
    ++callsB;
 }
+#endif
 } // namespace
 
 namespace Interrupt {
+#if defined(TEST_GPIO_INTERRUPT)
 void connectHandler(IRQn_Type irq, AdvancedHandler_t handler, void *arg) {
    connectedHandler[irq] = handler;
    connectedArg[irq] = arg;
 }
+#endif
 namespace detail {
 uint32_t saveAndDisableInterrupts() {
    return 0;
@@ -69,6 +81,7 @@ void testAfio() {
    CHECK(hostAfio.PCFR1 == 0x00FF00FFu);
 
    hostAfio.PCFR1 = 0;
+#if defined(AFIO_PCFR1_SPI3_REMAP)
    hw::Afio::remapSpi3(true);
    CHECK(hostAfio.PCFR1 == (1u << 28));
    hw::Afio::remapSpi1(true);
@@ -77,6 +90,12 @@ void testAfio() {
    hw::Afio::remapUsart2(true);
    CHECK(hostAfio.PCFR1 == ((1u << 28) | 0xFu));
    hw::Afio::remapSpi3(false);
+#else
+   hw::Afio::remapSpi1(true);
+   hw::Afio::remapI2c1(true);
+   hw::Afio::remapUsart1(true);
+   hw::Afio::remapUsart2(true);
+#endif
    CHECK(hostAfio.PCFR1 == 0xFu);
    hw::Afio::remapUsart3(hw::Afio::Usart3Remap::Full);
    CHECK(hostAfio.PCFR1 == (0xFu | (3u << 4)));
@@ -97,6 +116,13 @@ void testAfio() {
    CHECK(hostAfio.PCFR1 == 0xFu);
    CHECK(hostAfio.PCFR2 == 0);
 
+   // setRemap2() writes only the bits of the mask.
+   hostAfio.PCFR2 = 0xF0F0F0F0;
+   hw::Afio::setRemap2(0x000000FF, 0x0000005A);
+   CHECK(hostAfio.PCFR2 == 0xF0F0F05Au);
+   CHECK(hostAfio.PCFR1 == 0xFu);
+
+#if defined(AFIO_PCFR2_USART7_REMAP)
    // PCFR2: only the USART7 field changes
    hostRcc = {};
    hostAfio.PCFR2 = 0xFF3F00FF; // the USART7 field (bits 23:22) is 0
@@ -108,6 +134,7 @@ void testAfio() {
    hw::Afio::remapUsart7(hw::Afio::Usart7Remap::None);
    CHECK(hostAfio.PCFR2 == 0xFF3F00FFu);
    CHECK(hostAfio.PCFR1 == 0xFu);
+#endif
 }
 
 void testExtiPort() {
@@ -119,11 +146,11 @@ void testExtiPort() {
    CHECK(hostAfio.EXTICR[1] == 0xFFFFFF2F);
    CHECK(hostAfio.EXTICR[0] == 0xFFFFFFFF && hostAfio.EXTICR[2] == 0xFFFFFFFF && hostAfio.EXTICR[3] == 0xFFFFFFFF);
    CHECK((hostRcc.APB2PCENR & RCC_AFIOEN) != 0);
-   Exti::setPortForExtiLine(15, Exti::Port::E); // EXTICR[3], bits 15:12
-   CHECK(hostAfio.EXTICR[3] == 0xFFFF4FFF);
+   Exti::setPortForExtiLine(15, Exti::Port::D); // EXTICR[3], bits 15:12
+   CHECK(hostAfio.EXTICR[3] == 0xFFFF3FFF);
    Exti::setPortForExtiLine(16, Exti::Port::A); // no routing: no write
    Exti::setPortForExtiLine(0, Exti::Port::Undefined);
-   CHECK(hostAfio.EXTICR[0] == 0xFFFFFFFF && hostAfio.EXTICR[3] == 0xFFFF4FFF);
+   CHECK(hostAfio.EXTICR[0] == 0xFFFFFFFF && hostAfio.EXTICR[3] == 0xFFFF3FFF);
 }
 
 void testExtiRegisters() {
@@ -155,7 +182,13 @@ void testExtiRegisters() {
    CHECK(hostExti.INTFR == 0x8);
 
    CHECK(Exti::getPortFromGPIO(GPIOA) == Exti::Port::A);
+   CHECK(Exti::getPortFromGPIO(GPIOD) == Exti::Port::D);
+#if defined(GPIOE)
    CHECK(Exti::getPortFromGPIO(GPIOE) == Exti::Port::E);
+#else
+   // No port E (CH32V20X): its address is not a known port.
+   CHECK(Exti::getPortFromGPIO(&hostGpio[4]) == Exti::Port::Undefined);
+#endif
    CHECK(Exti::getPortFromGPIO(reinterpret_cast<GPIO_TypeDef *>(0x1234)) == Exti::Port::Undefined);
    CHECK(Exti::getExtiIRQnForGPIOLine(2) == EXTI2_IRQn);
    CHECK(Exti::getExtiIRQnForGPIOLine(7) == EXTI9_5_IRQn);
@@ -163,6 +196,7 @@ void testExtiRegisters() {
    CHECK(static_cast<int>(Exti::getExtiIRQnForGPIOLine(16)) == -15);
 }
 
+#if defined(TEST_GPIO_INTERRUPT)
 void testGpioInterrupt() {
    resetRegisters();
    callsA = callsB = 0;
@@ -212,6 +246,7 @@ void testGpioInterrupt() {
    // No PFIC pending clear in connect, dispatch or disconnect.
    CHECK(hostNvicClearPendingCalls == 0);
 }
+#endif
 
 } // namespace
 
@@ -219,7 +254,9 @@ int main() {
    testAfio();
    testExtiPort();
    testExtiRegisters();
+#if defined(TEST_GPIO_INTERRUPT)
    testGpioInterrupt();
+#endif
    if(failures == 0) {
       std::puts("PASS");
    }
