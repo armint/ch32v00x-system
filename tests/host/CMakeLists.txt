@@ -92,10 +92,10 @@ target_compile_options(test-adc-v30x PRIVATE -Wall -Wextra -Werror)
 add_test(NAME adc-v30x COMMAND test-adc-v30x)
 
 # Afio, Exti and GpioInterrupt of CH32V20X and CH32V30X
-# (src/families/ch32v20x-v30x). The stubs directory of the family gives
-# <wch_device.h> with the AFIO, EXTI and RCC registers as host variables.
-# The real utils/Interrupt.h is used: the test defines the functions that it
-# declares.
+# (src/families/ch32v20x-v30x, peripherals/Exti.cpp and utils/GpioInterrupt.cpp).
+# The stubs directory of the family gives <wch_device.h> with the AFIO, EXTI
+# and RCC registers as host variables. The real utils/Interrupt.h is used:
+# the test defines the functions that it declares.
 foreach(_family v20x v30x)
     if(_family STREQUAL "v30x")
         set(_stubs stubs-exti-v30x)
@@ -106,7 +106,8 @@ foreach(_family v20x v30x)
             test_exti_afio.cpp
             ${_src}/families/ch32v20x-v30x/Afio.cpp
             ${_src}/families/ch32v20x-v30x/Exti_V30x.cpp
-            ${_src}/families/ch32v20x-v30x/GpioInterrupt.cpp)
+            ${_src}/peripherals/Exti.cpp
+            ${_src}/utils/GpioInterrupt.cpp)
     target_include_directories(test-exti-afio-${_family} PRIVATE
             ${CMAKE_CURRENT_SOURCE_DIR}/${_stubs}
             ${CMAKE_CURRENT_SOURCE_DIR}
