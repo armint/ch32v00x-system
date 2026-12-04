@@ -1,7 +1,7 @@
 #pragma once
 
 // Clock enables and resets of CH32V20X. Include <peripherals/Rcc.h>, not this file.
-// The device header has no enable bit for USART3 and SPI2: these functions are not available.
+// The device header has no enable bit for USART3: enableUSART3Clock() is not available.
 
 namespace Rcc {
 inline void enableGPIOAClock() {
@@ -12,6 +12,9 @@ inline void enableGPIOBClock() {
 }
 inline void enableGPIOCClock() {
    detail::enableClock(RCC->APB2PCENR, RCC_IOPCEN);
+}
+inline void enableGPIODClock() {
+   detail::enableClock(RCC->APB2PCENR, RCC_IOPDEN);
 }
 inline void enableAFIOClock() {
    detail::enableClock(RCC->APB2PCENR, RCC_AFIOEN);
@@ -24,6 +27,9 @@ inline void enableUSART2Clock() {
 }
 inline void enableSPI1Clock() {
    detail::enableClock(RCC->APB2PCENR, RCC_SPI1EN);
+}
+inline void enableSPI2Clock() {
+   detail::enableClock(RCC->APB1PCENR, RCC_SPI2EN);
 }
 inline void enableTIM1Clock() {
    detail::enableClock(RCC->APB2PCENR, RCC_TIM1EN);

@@ -35,7 +35,7 @@ changes. The list of changes comes from the Git history.
 | `src/families/ch32v00x/ch32v00X.h` | Adapted. Added the unique ID (UID) address macro for `hw::Uid`. |
 | `src/families/ch32v00x/ch32v003/ch32v00x.h` | Adapted. Added the UID address macro for `hw::Uid`. |
 | `src/families/ch32v00x/system_ch32v00X.c` | Adapted. Device macro guard, `wch_device.h` include, and the 48 MHz clock call changed. |
-| `src/families/ch32v20x/ch32v20x.h` | Adapted. Added the UID address macro and `SYSTICK_64BIT`. |
+| `src/families/ch32v20x/ch32v20x.h` | Adapted. Added the UID address macro, `SYSTICK_64BIT`, `FLASH_STATR_WRBSY` and `RCC_SPI2EN`. |
 | `src/families/ch32v20x/system_ch32v20x.h` | Adapted. `SetSysClockTo*` functions renamed. |
 | `src/families/ch32v20x/system_ch32v20x.c` | Adapted. `SetSysClockTo*` functions renamed. The 48 MHz clock call changed. |
 | `src/families/ch32v30x/ch32v30x.h` | Adapted. No `ch32v30x_conf.h`. Added `SYSTICK_64BIT`, the UID address macro and register definitions for the drivers. |
