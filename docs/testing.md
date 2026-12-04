@@ -113,7 +113,7 @@ The test uses the offset of the buffer in the `UsbDevice` object.
   Thus the test does not check the `Setup`, `Out` and `InComplete` events, or the EP0 toggle after a transfer.
   It also does not check the data that `readOut()` copies after a received packet.
 - USB interrupt timing: `INT_BUSY`, and the shared `INT_ST` and `RX_LEN` registers (see [USB known limits](usb.md#known-limits)).
-  The [`usb-loopback`](https://gitlab.vandertogt.org/riscv/ch32v00x-examples/-/tree/main/examples/usb-loopback) example of ch32v00x-examples uses the interrupt handler.
+  The [`usb-loopback`](https://github.com/armint/ch32v00x-examples/tree/main/examples/usb-loopback) example of ch32v00x-examples uses the interrupt handler.
   No test proves the `INT_ST` and `RX_LEN` race, because the time window is small.
 
 ### Add a test

@@ -90,5 +90,5 @@ also reads `STATR` first, so that its `CTLR1` writes clear an old `MODF`.
 The host test `test-spi-v30x` checks the register values of `configure()`,
 the NSS modes, the timeouts of `transfer()` and the bus clock of each SPI.
 Refer to [Testing](testing.md). The `spi` example of
-[ch32v00x-examples](https://gitlab.vandertogt.org/riscv/ch32v00x-examples)
+[ch32v00x-examples](https://github.com/armint/ch32v00x-examples)
 uses the driver.

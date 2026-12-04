@@ -116,5 +116,5 @@ the time of an erase or a program operation (see [Flash driver](flash.md)).
 
 The host test `test-rcc-v30x` checks the CH32V30X family header and the bus
 clocks. Refer to [Testing](testing.md). The `rcc` example of
-[ch32v00x-examples](https://gitlab.vandertogt.org/riscv/ch32v00x-examples)
+[ch32v00x-examples](https://github.com/armint/ch32v00x-examples)
 uses the driver.

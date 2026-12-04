@@ -43,7 +43,7 @@ gives these values: a word reads `0xE339E339`, a half-word reads `0xE339`,
 a byte at an even address reads `0x39`, and a byte at an odd address reads
 `0xE3`. Code that looks for an erased slot must compare with `0xE339`, not
 with `0xFFFF`. The `flash` example of
-[ch32v00x-examples](https://gitlab.vandertogt.org/riscv/ch32v00x-examples)
+[ch32v00x-examples](https://github.com/armint/ch32v00x-examples)
 prints the value that the board reads.
 
 ## Clock limit

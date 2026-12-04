@@ -21,7 +21,7 @@ This library provides the start-up code, the interrupt vector tables and the reg
 - **Documentation**: `README.md` is a short overview. Put driver and family details into `docs/`, and add each new document to the table in `README.md`. Write the prose in ASD-STE100 Simplified Technical English (STE): instructions of 20 words or fewer, descriptions of 25 words or fewer, active voice, simple tenses, and one term for each concept.
 - **Hardware Interaction**: Match the hardware specification of the WCH microcontroller when you change or add a driver. Use the `Interrupt` utility in `src/utils/` to connect interrupt handlers at run time.
 - **Memory**: Flash and RAM are limited. Do not use heap memory. Do not use exceptions.
-- **Dependencies**: The library does not use the embedded template library (ETL). Do not add it as a dependency. ETL is a dependency of [ch32v00x-art](https://gitlab.vandertogt.org/riscv/ch32v00x-art) and of [ch32v00x-examples](https://gitlab.vandertogt.org/riscv/ch32v00x-examples).
+- **Dependencies**: The library does not use the embedded template library (ETL). Do not add it as a dependency. ETL is a dependency of [ch32v00x-art](https://github.com/armint/ch32v00x-art) and of [ch32v00x-examples](https://github.com/armint/ch32v00x-examples).
 - **Style & Linting**: The format rules are in the `.clang-format` file of `ch32v00x-examples`. Format the code in the `ch32v00x-examples` build with the target `clangformat`. A standalone build of this library has no `clangformat` target and no `.clang-format` file.
 
 ## Verification
