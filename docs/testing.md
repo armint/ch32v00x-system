@@ -42,12 +42,17 @@ On CH32V00X, it checks that the reserved word after `CFGLR` stays the same.
 (see [GPIO, AFIO and EXTI](gpio.md)). `test-exti-afio-v20x` compiles the same
 file `test_exti_afio.cpp` with the CH32V20X stubs (`stubs-v20x`). It tests
 `hw::Afio`, `Exti` and `GpioInterrupt` without `remapSpi3()`, `remapUsart7()`
-and port E. The tests check these items:
+and port E. `test-exti-afio-v003` and `test-exti-afio-v006` compile
+`test_exti_afio_v00x.cpp` with `stubs-v00x`, once with the CH32V003 register
+layout and once with the CH32V006 layout. The tests check these items:
 
 - The `AFIO_PCFR1` writes of the remap functions and of `setSwjConfig()`.
   Other fields stay the same.
-- The `AFIO_PCFR2` writes of `setRemap2()` and, on CH32V30X, of `remapUsart7()`.
-- The `AFIO_EXTICRx` register and the 4-bit field of each line.
+- On CH32V20X and CH32V30X: the `AFIO_PCFR2` writes of `setRemap2()` and, on CH32V30X, of `remapUsart7()`.
+- On CH32V00X: the `USART1_RM` bits of 4 `Usart1Remap` values (bits 2 and 21
+  on CH32V003, bits 9 to 6 on CH32V006), and the 2-bit `AFIO_EXTICR` field of
+  each line. A line of 8 or more writes nothing.
+- On CH32V20X and CH32V30X: the `AFIO_EXTICRx` register and the 4-bit field of each line.
   A line of 16 or more writes nothing.
 - The `RTENR` and `FTENR` bits of each trigger edge, the `INTENR` and `EVENR` bits, and the `INTFR` write that clears one flag.
 - `GpioInterrupt`: the routing, the edge and the enable bits of a connected pin.

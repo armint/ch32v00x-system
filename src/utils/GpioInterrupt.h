@@ -4,14 +4,14 @@
 #include "Interrupt.h"
 #include <wch_device.h>
 
-// Pin interrupts. Only CH32V20X and CH32V30X have the implementation
-// (src/families/ch32v20x-v30x/GpioInterrupt.cpp).
+// Pin interrupts on the GPIO lines of the EXTI (Exti::gpioLineCount: 16 on
+// CH32V20X and CH32V30X, 8 on CH32V00X).
 
 namespace GpioInterrupt {
 
 // Connects handler to the EXTI line of pin and enables the NVIC interrupt.
 // Pins with the same number on two ports share one line: the call fails for
-// the second port. Returns false for a pin above 15.
+// the second port. Returns false for a pin of gpioLineCount or more.
 bool connectHandler(Interrupt::AdvancedHandler_t handler,
                     void *handler_arg,
                     GPIO_TypeDef *port,
