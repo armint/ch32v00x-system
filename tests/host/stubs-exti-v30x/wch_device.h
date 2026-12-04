@@ -1,7 +1,7 @@
 #pragma once
 
 // Host stand-in for <wch_device.h> of CH32V30X for Afio, Exti and
-// GpioInterrupt (src/families/ch32v30x). The register blocks and bits are
+// GpioInterrupt (src/families/ch32v20x-v30x). The register blocks and bits are
 // copies from src/families/ch32v30x/ch32v30x.h. The registers are plain host
 // memory that test_exti_afio_v30x.cpp defines, so a register holds the last
 // written value. The fake does not model write-1-to-clear flags.

@@ -9,8 +9,8 @@ family in its own directory.
 Set `CH32_FAMILY` at configure time. The value is one of:
 
 - `CH32V00X`: CH32V002, CH32V003 and CH32V006. This is the default.
-- `CH32V20X`: CH32V208. The family shares the `Afio` and `Exti` drivers with
-  CH32V30X.
+- `CH32V20X`: CH32V208. The family shares the `Afio`, `Exti` and `GpioInterrupt`
+  drivers with CH32V30X.
 - `CH32V30X`: CH32V307. Only the start-up, clock, SysTick, delay, interrupt,
   GPIO (with AFIO and EXTI), USART, ADC, DMA, timer and USB device code is ported. See the exclusion list below.
   The USB device driver is in [USB device driver](usb.md).
@@ -32,7 +32,7 @@ that names the value to set.
 | `src/families/ch32v00x/ch32v003/` | The device header of CH32V003. It differs from the header of the other CH32V00X chips. |
 | `src/families/ch32v20x/` | Code and headers of the CH32V20X family. |
 | `src/families/ch32v30x/` | Code and headers of the CH32V30X family. |
-| `src/families/ch32v20x-v30x/` | Code and headers that CH32V20X and CH32V30X share: `Afio` and `Exti`. |
+| `src/families/ch32v20x-v30x/` | Code and headers that CH32V20X and CH32V30X share: `Afio`, `Exti` and `GpioInterrupt`. |
 
 CMake compiles the shared sources and the sources of the selected family
 only. For CH32V20X and CH32V30X, CMake also compiles
