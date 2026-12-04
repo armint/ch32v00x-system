@@ -27,5 +27,5 @@ This library provides the start-up code, the interrupt vector tables and the reg
 ## Verification
 - Build the library once for each row of the table in [Compiler flags per chip](docs/building.md#compiler-flags-per-chip). Set the `CH32_FAMILY` value of the row and the device macro.
 - After a change to `src/families/ch32v30x/ch32v30x.h`, run `python3 tests/check-svd-offsets.py` with the cross compiler. It compares the header with the SVD.
-- Build `ch32v00x-examples` once for each `MCU` value: `CH32V002`, `CH32V003`, `CH32V006`, `CH32V208_D8W` and `CH32V307_D8C`. Not all examples build for all chips: see `docs/building.md` of ch32v00x-examples.
+- Build `ch32v00x-examples` once for each `MCU` value: `CH32V002`, `CH32V003`, `CH32V006`, `CH32V208_D8W` and `CH32V307_D8C`. Not all examples build for all chips: see [docs/building.md of ch32v00x-examples](https://github.com/armint/ch32v00x-examples/blob/main/docs/building.md).
 - After a change to `CMakeLists.txt` or to the package configuration, run `cmake --install`. Check that the include directory contains `wch_device.h` and the headers of the selected family.
