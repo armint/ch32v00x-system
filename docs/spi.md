@@ -10,9 +10,6 @@ reference manual CH32FV2x_V3xRM, chapter 20 ("RM" below).
 | CH32V20X | SPI1, SPI2 | SPI1: PCLK2. SPI2: PCLK1 |
 | CH32V30X | SPI1, SPI2, SPI3 | SPI1: PCLK2. SPI2 and SPI3: PCLK1 |
 
-The CH32V20X device header has no clock enable bit for SPI2. Thus `Rcc`
-has no `enableSPI2Clock()` on CH32V20X (see [RCC driver](rcc.md)).
-
 ## Use
 
 1. Enable the SPI clock: `Rcc::enableSPI1Clock()`, `enableSPI2Clock()` or

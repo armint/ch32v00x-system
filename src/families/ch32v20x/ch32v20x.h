@@ -4060,6 +4060,7 @@ typedef struct {
 #define RCC_TIM2EN ((uint32_t)0x00000001)   /* Timer 2 clock enabled*/
 #define RCC_TIM3EN ((uint32_t)0x00000002)   /* Timer 3 clock enable */
 #define RCC_WWDGEN ((uint32_t)0x00000800)   /* Window Watchdog clock enable */
+#define RCC_SPI2EN ((uint32_t)0x00004000)   /* SPI 2 clock enable */
 #define RCC_USART2EN ((uint32_t)0x00020000) /* USART 2 clock enable */
 #define RCC_I2C1EN ((uint32_t)0x00200000)   /* I2C 1 clock enable */
 

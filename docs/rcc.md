@@ -24,7 +24,7 @@ CH32FV2x_V3xRM, chapter 3 ("RM" below), and the WCH device headers.
 | `enableUSART2Clock()` | CH32V002, CH32V006 (on APB2) | yes | yes |
 | `enableUSART3Clock()` | no | no | yes |
 | `enableSPI1Clock()` | yes | yes | yes |
-| `enableSPI2Clock()` | no | no | yes |
+| `enableSPI2Clock()` | no | yes | yes |
 | `enableSPI3Clock()`, `resetSPI3()` | no | no | yes |
 | `enableTIM1Clock()`, `resetTIM1()` | yes | yes | yes |
 | `enableTIM3Clock()`, `resetTIM3()` | CH32V002, CH32V006 | yes | yes |
@@ -32,7 +32,7 @@ CH32FV2x_V3xRM, chapter 3 ("RM" below), and the WCH device headers.
 | `enableDMA1Clock()` | yes | yes | yes |
 | `enableDMA2Clock()` | no | no | yes |
 | `resetSPI1()` | yes | yes | yes |
-| `enableGPIODClock()` | no | no | yes |
+| `enableGPIODClock()` | no | yes | yes |
 | `enableUART5Clock()`, `enableUART7Clock()` | no | no | yes |
 | `isUSART2ClockEnabled()`, `isUSART3ClockEnabled()` | no | no | yes |
 | `enableTIM5Clock()`, `disableTIM5Clock()`, `resetTIM5()` | no | no | yes |
@@ -45,9 +45,8 @@ CH32FV2x_V3xRM, chapter 3 ("RM" below), and the WCH device headers.
 | `setAPB2Prescaler()` | no | yes | yes |
 
 A function is available when the device header has its bit. The CH32V20X
-device header has no enable bit for USART3 and SPI2. Thus these two
-functions are not available on CH32V20X, although the chip has the
-peripherals.
+device header has no enable bit for USART3. Thus `enableUSART3Clock()` is
+not available on CH32V20X, although the chip has the peripheral.
 
 The driver has only the functions that a user needs now. Add other
 peripherals with the same pattern: one line in each family header that has
