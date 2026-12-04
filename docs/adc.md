@@ -26,9 +26,10 @@ The value depends on VDD (supply voltage). The exact relation is not confirmed.
   values are `Half` and `ThreeQuarters`. The meaning of each value is not
   confirmed in this document.
 
-# ADC of the CH32V30X
+# ADC of the CH32V20X and CH32V30X
 
-The CH32V307 has two ADCs, ADC1 and ADC2. Each has 16 external channels
+The CH32V208 and the CH32V307 have the same ADC registers. The driver is in
+`src/families/ch32v20x-v30x/`. Each chip has two ADCs, ADC1 and ADC2. Each has 16 external channels
 (channel 0 to 15) and a 12-bit result. ADC1 also has two internal channels:
 the temperature sensor on channel 16 and Vrefint (internal reference
 voltage) on channel 17. Include `<Adc.h>`.
@@ -48,9 +49,9 @@ job is the same, for example `Cycles241` and `Vrefint`.
   Use `Adc::enableClock(ADC2)` for ADC2.
 - `configureClock()` sets the smallest PCLK2 divider (2, 4, 6 or 8) that
   keeps the ADC clock at or below 14 MHz. It returns the ADC clock in Hz.
-  The start-up code of this library does not divide APB2, so PCLK2 is
-  144 MHz. Then even /8 gives 18 MHz, which is too fast. Set the APB2
-  prescaler (`RCC_CFGR0` PPRE2) to 2 before you start the USART. Then
+  The start-up code of this library does not divide APB2. At a 144 MHz
+  system clock, PCLK2 is 144 MHz. Then even /8 gives 18 MHz, which is too
+  fast. Set the APB2 prescaler (`RCC_CFGR0` PPRE2) to 2 before you start the USART. Then
   `configureClock()` selects /6, which gives 12 MHz. The `Usart` driver
   reads the prescaler, so the baud rate stays right.
 - `calibrate()` returns false when the ADC is off. It does not power the
@@ -58,6 +59,8 @@ job is the same, for example `Cycles241` and `Vrefint`.
 - `ClockDivider` and `setClockDivider()` set the divider by hand.
 - There is no `readSupplyMillivolts()`.
 - There is no `setCalibrationVoltage()` and no injected trigger.
+- On CH32V20X, `RegularTrigger::EXTI11_TIM8_TRGO` selects EXTI line 11
+  only. CH32V20X has no TIM8.
 
 ## Steps
 

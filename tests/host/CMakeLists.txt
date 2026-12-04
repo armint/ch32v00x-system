@@ -76,20 +76,29 @@ target_include_directories(test-usart-v30x PRIVATE
 target_compile_options(test-usart-v30x PRIVATE -Wall -Wextra -Werror)
 add_test(NAME usart-v30x COMMAND test-usart-v30x)
 
-# The CH32V30x ADC driver. The stubs-adc-v30x directory gives <wch_device.h>
-# with the ADC and RCC registers as host variables.
-add_executable(test-adc-v30x
-        test_adc_v30x.cpp
-        ${_src}/families/ch32v30x/Adc.cpp
-        ${_src}/peripherals/Rcc.cpp)
-target_include_directories(test-adc-v30x PRIVATE
-        ${CMAKE_CURRENT_SOURCE_DIR}/stubs-adc-v30x
-        ${CMAKE_CURRENT_SOURCE_DIR}
-        ${_src}/families/ch32v30x
-        ${_src})
-target_compile_definitions(test-adc-v30x PRIVATE CH32V30x_D8C)
-target_compile_options(test-adc-v30x PRIVATE -Wall -Wextra -Werror)
-add_test(NAME adc-v30x COMMAND test-adc-v30x)
+# The ADC driver of CH32V20X and CH32V30X (src/families/ch32v20x-v30x), once
+# with the device macro of each family. The stubs-adc-v20x-v30x directory
+# gives <wch_device.h> with the ADC and RCC registers as host variables.
+foreach(_family v20x v30x)
+    if(_family STREQUAL "v30x")
+        set(_device CH32V30x_D8C)
+    else()
+        set(_device CH32V20x_D8W)
+    endif()
+    add_executable(test-adc-${_family}
+            test_adc.cpp
+            ${_src}/families/ch32v20x-v30x/Adc.cpp
+            ${_src}/peripherals/Rcc.cpp)
+    target_include_directories(test-adc-${_family} PRIVATE
+            ${CMAKE_CURRENT_SOURCE_DIR}/stubs-adc-v20x-v30x
+            ${CMAKE_CURRENT_SOURCE_DIR}
+            ${_src}/families/ch32v20x-v30x
+            ${_src}/families/ch32${_family}
+            ${_src})
+    target_compile_definitions(test-adc-${_family} PRIVATE ${_device} TEST_NAME="adc-${_family}")
+    target_compile_options(test-adc-${_family} PRIVATE -Wall -Wextra -Werror)
+    add_test(NAME adc-${_family} COMMAND test-adc-${_family})
+endforeach()
 
 # Afio, Exti and GpioInterrupt of CH32V20X and CH32V30X
 # (src/families/ch32v20x-v30x, peripherals/Exti.cpp and utils/GpioInterrupt.cpp).

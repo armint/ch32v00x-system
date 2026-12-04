@@ -4,7 +4,7 @@
 #include <wch_device.h>
 
 /**
- * ADC of the CH32V30x. ADC1 and ADC2 have the same registers. The internal
+ * ADC of the CH32V20x and CH32V30x (the same registers). ADC1 and ADC2 have the same registers. The internal
  * channels (temperature sensor on 16, Vrefint on 17) belong to ADC1.
  * Include <Adc.h>.
  *
@@ -67,7 +67,7 @@ class Adc {
       TIM2_CC2 = 3ul << 17,
       TIM3_TRGO = 4ul << 17,
       TIM4_CC4 = 5ul << 17,
-      EXTI11_TIM8_TRGO = 6ul << 17,
+      EXTI11_TIM8_TRGO = 6ul << 17, // CH32V20x has no TIM8: EXTI line 11 only
       SWSTART = 7ul << 17
    };
 

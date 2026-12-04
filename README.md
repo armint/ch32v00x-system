@@ -34,7 +34,7 @@ library are in [ch32v00x-art](https://gitlab.vandertogt.org/riscv/ch32v00x-art).
 | `CH32V00X` | `CH32V003` | CH32V003 | Supported. |
 | `CH32V00X` | `CH32V002` | CH32V002 | Builds. |
 | `CH32V00X` | `CH32V006` | CH32V006 | Supported. |
-| `CH32V20X` | `CH32V20x_D8W` | CH32V208 | Supported. No ADC driver. |
+| `CH32V20X` | `CH32V20x_D8W` | CH32V208 | Supported. |
 | `CH32V30X` | `CH32V30x_D8C` | CH32V307 | Start-up, clock, GPIO (with AFIO and EXTI), USART, SPI, ADC, DMA, timer, flash and USB device. The I2C driver is not ported yet. |
 
 On CH32V30X, `GpioPin` sets pins 0 to 7 in `CFGLR` and pins 8 to 15 in `CFGHR`.
@@ -55,7 +55,7 @@ The family list is in [Chip families](docs/families.md).
 | GPIO and EXTI | `hw::GpioPin`, `hw::FastPin`, `Exti`, `GpioInterrupt` and `hw::Afio`. See [GPIO](docs/gpio.md). |
 | Communication | `hw::Usart`, `hw::Spi` (see [SPI driver](docs/spi.md)), `I2c`, `hw::UsbDevice` (CH32V30X only, USB device on USBHS) |
 | Chip ID | `hw::Uid` in `peripherals/Uid.h`: the 96-bit unique ID (CH32V00X, CH32V20X, CH32V30X) |
-| Analog and timing | `Adc` (CH32V00X and CH32V30X), `hw::Timer` (see [Timer driver](docs/timer.md)), `Dma` |
+| Analog and timing | `Adc` (CH32V00X, CH32V20X and CH32V30X), `hw::Timer` (see [Timer driver](docs/timer.md)), `Dma` |
 | Clocks and resets | `Rcc` in `peripherals/Rcc.h`: peripheral clock enables, peripheral resets and the bus clocks. See [RCC driver](docs/rcc.md). |
 | Backup registers and CRC | `hw::Bkp`, `hw::Pwr` and `hw::Crc` (CH32V30X only). See [Backup registers and CRC unit](docs/backup-crc.md). |
 | Other | `Flash`, `Interrupt` (connects C++ member functions as interrupt handlers) |
@@ -95,7 +95,7 @@ toolchain file `cmake/gcc_riscv.cmake`. For all options, see
 |---|---|
 | [Building and using ch32v00x-system](docs/building.md) | Requirements, CMake variables, C++ standard, `hw::span`, compiler flags, installed package |
 | [Chip families](docs/families.md) | `CH32_FAMILY`, family directories, device-specific code, adding a family |
-| [ADC](docs/adc.md) | Calibration on CH32V002 and CH32V006. The ADC of CH32V30X |
+| [ADC](docs/adc.md) | Calibration on CH32V002 and CH32V006. The ADC of CH32V20X and CH32V30X |
 | [RCC driver](docs/rcc.md) | `Rcc`: peripheral clock enables, peripheral resets, bus clocks, system clock source, APB2 prescaler, per family |
 | [Backup registers and CRC unit](docs/backup-crc.md) | `hw::Bkp`, `hw::Pwr` and `hw::Crc` on CH32V30X |
 | [SPI driver](docs/spi.md) | `hw::Spi`: names, NSS modes, DMA channels, bus clock, limits |

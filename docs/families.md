@@ -9,8 +9,8 @@ family in its own directory.
 Set `CH32_FAMILY` at configure time. The value is one of:
 
 - `CH32V00X`: CH32V002, CH32V003 and CH32V006. This is the default.
-- `CH32V20X`: CH32V208. The family shares the `Afio` driver and the port routing
-  of `Exti` with CH32V30X.
+- `CH32V20X`: CH32V208. The family shares the `Adc` and `Afio` drivers and
+  the port routing of `Exti` with CH32V30X.
 - `CH32V30X`: CH32V307. Only the start-up, clock, SysTick, delay, interrupt,
   GPIO (with AFIO and EXTI), USART, ADC, DMA, timer and USB device code is ported. See the exclusion list below.
   The USB device driver is in [USB device driver](usb.md).
@@ -32,7 +32,7 @@ that names the value to set.
 | `src/families/ch32v00x/ch32v003/` | The device header of CH32V003. It differs from the header of the other CH32V00X chips. |
 | `src/families/ch32v20x/` | Code and headers of the CH32V20X family. |
 | `src/families/ch32v30x/` | Code and headers of the CH32V30X family. |
-| `src/families/ch32v20x-v30x/` | Code and headers that CH32V20X and CH32V30X share: `Afio` and the port routing of `Exti`. |
+| `src/families/ch32v20x-v30x/` | Code and headers that CH32V20X and CH32V30X share: `Adc`, `Afio` and the port routing of `Exti`. |
 
 CMake compiles the shared sources and the sources of the selected family
 only. For CH32V20X and CH32V30X, CMake also compiles
@@ -56,8 +56,8 @@ family header has a name that is unique across the families, for example
 `Adc_V00x.h`. A header can select the family header with a preprocessor
 test. For example, `src/families/ch32v00x/Adc.h` includes `Adc_V003.h` when
 `CH32V003` is defined, and `Adc_V00x.h` when `CH32V006` or `CH32V002` is
-defined. Include `<Adc.h>`. On CH32V30X, `Adc.h` in
-`src/families/ch32v30x/` is the driver itself.
+defined. Include `<Adc.h>`. On CH32V20X and CH32V30X, `Adc.h` in
+`src/families/ch32v20x-v30x/` is the driver itself.
 
 The installed package has the same include layout. Its include directory
 holds the shared headers and the headers of the selected family. For

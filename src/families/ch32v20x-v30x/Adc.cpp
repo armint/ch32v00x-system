@@ -1,4 +1,3 @@
-#if defined(CH32V30x_D8C)
 #include "Adc.h"
 #include <peripherals/Rcc.h>
 
@@ -92,5 +91,3 @@ bool Adc::convert(Channel channel, uint16_t &value) const {
    }
    return false;
 }
-
-#endif
