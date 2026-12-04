@@ -137,6 +137,12 @@ void testExtiPort() {
    CHECK((hostRcc.APB2PCENR & RCC_AFIOEN) != 0);
    Exti::setPortForExtiLine(15, Exti::Port::D); // EXTICR[3], bits 15:12
    CHECK(hostAfio.EXTICR[3] == 0xFFFF3FFF);
+#if defined(GPIOE)
+   Exti::setPortForExtiLine(15, Exti::Port::E); // the port value 4 (CH32V30X only)
+   CHECK(hostAfio.EXTICR[3] == 0xFFFF4FFF);
+   Exti::setPortForExtiLine(15, Exti::Port::D); // a new port replaces the old field
+   CHECK(hostAfio.EXTICR[3] == 0xFFFF3FFF);
+#endif
    Exti::setPortForExtiLine(16, Exti::Port::A); // no routing: no write
    Exti::setPortForExtiLine(0, Exti::Port::Undefined);
    CHECK(hostAfio.EXTICR[0] == 0xFFFFFFFF && hostAfio.EXTICR[3] == 0xFFFF3FFF);
