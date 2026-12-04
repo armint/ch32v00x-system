@@ -18,20 +18,22 @@ void Adc::setSamplingTime(Channel channel, SamplingCycles cycles) const {
    SMPR[regnum] = ((SMPR[regnum] & ~(0x7 << bitIndex)) | static_cast<uint32_t>(cycles) << bitIndex);
 }
 
-void Adc::calibrate() {
-   /* Ensure that the ADC is on */
-   if((adc.CTLR2 & ADC_ADON) == 0) {
-      adc.CTLR2 |= ADC_ADON;
-   }
-   /* Reset the calibration */
+bool Adc::calibrate() const {
+   // enable() waits for tSTAB (7 us). The RM asks for at least 2 ADC clock cycles with ADON set.
+   enable();
    adc.CTLR2 |= ADC_RSTCAL;
-   while(adc.CTLR2 & ADC_RSTCAL) {
+   for(uint32_t i = 0; adc.CTLR2 & ADC_RSTCAL; ++i) {
+      if(i == waitPasses) {
+         return false;
+      }
    }
-   /* Start calibration */
    adc.CTLR2 |= ADC_CAL;
-   /* Wait until calibration finished */
-   while((adc.CTLR2 & ADC_CAL) != 0) {
+   for(uint32_t i = 0; adc.CTLR2 & ADC_CAL; ++i) {
+      if(i == waitPasses) {
+         return false;
+      }
    }
+   return true;
 }
 
 #endif
