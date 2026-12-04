@@ -4,8 +4,8 @@
 #include "Interrupt.h"
 #include <wch_device.h>
 
-// Pin interrupts. Only
-// CH32V30X has the implementation (src/families/ch32v30x/GpioInterrupt.cpp).
+// Pin interrupts. Only CH32V20X and CH32V30X have the implementation
+// (src/families/ch32v20x-v30x/GpioInterrupt.cpp).
 
 namespace GpioInterrupt {
 

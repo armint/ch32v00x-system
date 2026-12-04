@@ -115,7 +115,7 @@ foreach(_family v20x v30x)
     add_test(NAME exti-afio-${_family} COMMAND test-exti-afio-${_family})
 endforeach()
 # GpioInterrupt exists on CH32V30X only.
-target_sources(test-exti-afio-v30x PRIVATE ${_src}/families/ch32v30x/GpioInterrupt.cpp)
+target_sources(test-exti-afio-v30x PRIVATE ${_src}/families/ch32v20x-v30x/GpioInterrupt.cpp)
 target_compile_definitions(test-exti-afio-v30x PRIVATE TEST_GPIO_INTERRUPT)
 
 # The SysTick time base of CH32V30x (free-running counter, compare moved by the handler). The

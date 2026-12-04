@@ -10,7 +10,7 @@ This page lists the GPIO APIs of the library and the families that have them.
 | `hw::FastPin` | `peripherals/FastPin.h` | yes (pins 0 to 7) | yes | yes |
 | `Exti` (short API: `enableInterrupt()`, `setRisingEdge()`, ...) | `peripherals/Exti.h` | yes | no | no |
 | `Exti` (full API: `TriggerEdge`, `Port`, `setPortForExtiLine()`, `configureExtiInterrupt()`, `isInterruptPending()`, ...) | `peripherals/Exti.h` | no | yes | yes |
-| `GpioInterrupt` | `utils/GpioInterrupt.h` | no | no | yes |
+| `GpioInterrupt` | `utils/GpioInterrupt.h` | no | yes | yes |
 | `hw::Afio` | `Afio.h` | no | yes | yes |
 
 ## GpioPin and FastPin
@@ -19,8 +19,9 @@ Each pin has one 4-bit field in `CFGLR`
 (pins 0 to 7) or `CFGHR` (pins 8 to 15). The encoding is in
 `peripherals/GpioConfig.h`. CH32V00X ports have pins 0 to 7 only.
 
-CH32V20X and CH32V30X have the same AFIO and EXTI registers. The `Afio` and
-`Exti` code of the two families is in `src/families/ch32v20x-v30x/`.
+CH32V20X and CH32V30X have the same AFIO and EXTI registers. The `Afio`,
+`Exti` and `GpioInterrupt` code of the two families is in
+`src/families/ch32v20x-v30x/`.
 
 ## Afio (CH32V20X and CH32V30X)
 
@@ -48,7 +49,7 @@ CH32V30X has more USART1 pin sets than the two that this function selects.
 wake-up and Ethernet wake-up) have no name yet. CH32V20X has no port E.
 On CH32V20X, `getPortFromGPIO()` does not return `Port::E`.
 
-## GpioInterrupt (CH32V30X)
+## GpioInterrupt (CH32V20X and CH32V30X)
 
 `GpioInterrupt::connectHandler()` does these steps for a pin:
 
