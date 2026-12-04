@@ -100,6 +100,27 @@ foreach(_family v20x v30x)
     add_test(NAME adc-${_family} COMMAND test-adc-${_family})
 endforeach()
 
+# The ADC drivers of CH32V00X: once with CH32V003 (Adc_V003.h) and once with
+# CH32V006 (Adc_V00x.h). The stubs-adc-v00x directory gives <wch_device.h>
+# with the ADC and RCC registers as host variables.
+foreach(_device CH32V003 CH32V006)
+    string(TOLOWER ${_device} _name)
+    add_executable(test-adc-${_name}
+            test_adc_v00x.cpp
+            ${_src}/families/ch32v00x/Adc.cpp
+            ${_src}/families/ch32v00x/Adc_V003.cpp
+            ${_src}/families/ch32v00x/Adc_V00x.cpp
+            ${_src}/peripherals/Rcc.cpp)
+    target_include_directories(test-adc-${_name} PRIVATE
+            ${CMAKE_CURRENT_SOURCE_DIR}/stubs-adc-v00x
+            ${CMAKE_CURRENT_SOURCE_DIR}
+            ${_src}/families/ch32v00x
+            ${_src})
+    target_compile_definitions(test-adc-${_name} PRIVATE ${_device} TEST_NAME="adc-${_name}")
+    target_compile_options(test-adc-${_name} PRIVATE -Wall -Wextra -Werror)
+    add_test(NAME adc-${_name} COMMAND test-adc-${_name})
+endforeach()
+
 # Afio, Exti and GpioInterrupt of CH32V20X and CH32V30X
 # (src/families/ch32v20x-v30x, peripherals/Exti.cpp and utils/GpioInterrupt.cpp).
 # The stubs directory of the family gives <wch_device.h> with the AFIO, EXTI

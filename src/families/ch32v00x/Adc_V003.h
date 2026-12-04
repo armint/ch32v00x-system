@@ -1,7 +1,22 @@
 #pragma once
 
+#include <cstdint>
 #include <wch_device.h>
 
+/**
+ * ADC of the CH32V003 (10-bit). Include <Adc.h>.
+ *
+ * The functions enableClock(), configureClock(), enable(), calibrate(), convert() and
+ * enableInternalChannels() have the same names and use as on CH32V20X and CH32V30X:
+ *   Adc::enableClock();
+ *   Adc::configureClock();   // ADCPRE so that ADCCLK <= maxClockHz
+ *   Adc adc(ADC1);
+ *   adc.setSamplingTime(Adc::Vrefint, Adc::SamplingCycles::Cycles241);
+ *   adc.enable();
+ *   if(!adc.calibrate()) { ... }
+ *   uint16_t raw;
+ *   if(adc.convert(Adc::Vrefint, raw)) { ... }
+ */
 class Adc {
    public:
    enum class SamplingCycles {
@@ -15,7 +30,8 @@ class Adc {
       Cycles241
    };
 
-   enum class Channel {
+   /// Input channels. Unscoped, as on CH32V20X and CH32V30X: Adc::Vrefint and Adc::Channel::Vrefint both work.
+   enum Channel : uint8_t {
       PA2 = 0,
       PA1,
       PC4,
@@ -27,6 +43,10 @@ class Adc {
       Vrefint,
       Vcal,
    };
+
+   /// Maximum ADC clock that configureClock() selects. The data sheet allows 6 MHz at VDD >= 2.8 V,
+   /// 12 MHz at VDD >= 3.2 V and 24 MHz at VDD >= 4.5 V. For a faster clock, call setClockDivider().
+   static constexpr uint32_t maxClockHz = 6000000;
 
    enum class ClockDivider {
       div2 = 0b00000,
@@ -69,6 +89,9 @@ class Adc {
    private:
    ADC_TypeDef &adc;
 
+   // Upper bound of a busy wait, in loop passes. A pass takes at least 3 core cycles.
+   static constexpr uint32_t waitPasses = 100000;
+
    public:
    Adc(ADC_TypeDef *adc)
       : adc(*adc) {
@@ -78,12 +101,57 @@ class Adc {
       RCC->CFGR0 = (RCC->CFGR0 & ~RCC_ADCPRE) | (static_cast<uint32_t>(div) << 11);
    }
 
-   inline void reset() const {
+   /// Enable the bus clock of ADC1 (APB2).
+   static void enableClock() {
+      RCC->APB2PCENR |= RCC_ADC1EN;
+   }
+
+   static void disableClock() {
+      RCC->APB2PCENR &= ~RCC_ADC1EN;
+   }
+
+   /// Reset ADC1 through RCC.
+   inline static void reset() {
       RCC->APB2PRSTR |= RCC_ADC1RST;
       RCC->APB2PRSTR &= ~RCC_ADC1RST;
    }
 
-   void calibrate();
+   /**
+    * Set ADCPRE to the smallest divider of HCLK that keeps ADCCLK at or below maxClockHz.
+    * If /128 is not enough, it uses /128 anyway. No conversion may run while it changes.
+    *
+    * @return The resulting ADCCLK in Hz.
+    */
+   static uint32_t configureClock();
+
+   /// Vrefint is always connected on this chip. Does nothing: it exists for the same API on all families.
+   void enableInternalChannels() const {
+   }
+
+   void disableInternalChannels() const {
+   }
+
+   /// Power the ADC down.
+   void disable() const {
+      adc.CTLR2 &= ~ADC_ADON;
+   }
+
+   /**
+    * Reset and run the calibration. Powers the ADC on first if it is off.
+    *
+    * @return false if the calibration did not end in a bounded time.
+    */
+   bool calibrate() const;
+
+   /**
+    * One blocking, software-triggered conversion of a single channel, right aligned.
+    * The ADC must be on.
+    *
+    * @param channel The channel to convert.
+    * @param value Receives the result when the function returns true.
+    * @return false if the ADC is off or the conversion did not finish in a bounded time.
+    */
+   bool convert(Channel channel, uint16_t &value) const;
 
    void configureRegularChannel(uint8_t sequence, Channel channel) const;
 
@@ -141,9 +209,8 @@ class Adc {
       return adc.STATR & ADC_EOC;
    }
 
-   inline void enable() const {
-      adc.CTLR2 |= ADC_ADON;
-   }
+   /// Power the ADC on and wait for the start-up time. Does nothing if it is on: a write while ADON is 1 starts a conversion.
+   void enable() const;
 
    inline void enableDMA() const {
       adc.CTLR2 |= ADC_DMA;

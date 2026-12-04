@@ -16,14 +16,10 @@ void Adc::setSamplingTime(Channel channel, SamplingCycles cycles) const {
    adc.SAMPTR2 = ((adc.SAMPTR2 & ~(0x7 << bitIndex)) | static_cast<uint32_t>(cycles) << bitIndex);
 }
 
-void Adc::calibrate() {
-   /* Ensure that the ADC is on */
-   if((adc.CTLR2 & ADC_ADON) == 0) {
-      adc.CTLR2 |= ADC_ADON;
-   }
-   // CH32V006 doesn't have manual calibration bits in CTLR2.
-   // It might be automatic or handled via different registers.
-
+bool Adc::calibrate() const {
+   // The CH32V002 and CH32V006 have no RSTCAL and CAL bits in CTLR2 (CH32V00X RM 9.3.3).
+   enable();
+   return true;
 }
 
 #endif

@@ -95,7 +95,7 @@ toolchain file `cmake/gcc_riscv.cmake`. For all options, see
 |---|---|
 | [Building and using ch32v00x-system](docs/building.md) | Requirements, CMake variables, C++ standard, `hw::span`, compiler flags, installed package |
 | [Chip families](docs/families.md) | `CH32_FAMILY`, family directories, device-specific code, adding a family |
-| [ADC](docs/adc.md) | Calibration on CH32V002 and CH32V006. The ADC of CH32V20X and CH32V30X |
+| [ADC](docs/adc.md) | Calibration on CH32V002 and CH32V006. The common ADC API of all families. The ADC of CH32V00X, CH32V20X and CH32V30X |
 | [RCC driver](docs/rcc.md) | `Rcc`: peripheral clock enables, peripheral resets, bus clocks, system clock source, APB2 prescaler, per family |
 | [Backup registers and CRC unit](docs/backup-crc.md) | `hw::Bkp`, `hw::Pwr` and `hw::Crc` on CH32V30X |
 | [SPI driver](docs/spi.md) | `hw::Spi`: names, NSS modes, DMA channels, bus clock, limits |
