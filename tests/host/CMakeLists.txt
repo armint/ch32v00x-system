@@ -117,6 +117,26 @@ foreach(_family v20x v30x)
     add_test(NAME exti-afio-${_family} COMMAND test-exti-afio-${_family})
 endforeach()
 
+# The same for CH32V00X, once with the CH32V003 layout (PCFR1 at 0x04, no port B,
+# split USART1_RM) and once with the CH32V006 layout. stubs-v00x gives <wch_device.h>.
+foreach(_chip v003 v006)
+    string(TOUPPER "CH32${_chip}" _macro)
+    add_executable(test-exti-afio-${_chip}
+            test_exti_afio_v00x.cpp
+            ${_src}/families/ch32v00x/Afio.cpp
+            ${_src}/families/ch32v00x/Exti_V00x.cpp
+            ${_src}/peripherals/Exti.cpp
+            ${_src}/utils/GpioInterrupt.cpp)
+    target_include_directories(test-exti-afio-${_chip} PRIVATE
+            ${CMAKE_CURRENT_SOURCE_DIR}/stubs-v00x
+            ${CMAKE_CURRENT_SOURCE_DIR}
+            ${_src}/families/ch32v00x
+            ${_src})
+    target_compile_definitions(test-exti-afio-${_chip} PRIVATE ${_macro})
+    target_compile_options(test-exti-afio-${_chip} PRIVATE -Wall -Wextra -Werror)
+    add_test(NAME exti-afio-${_chip} COMMAND test-exti-afio-${_chip})
+endforeach()
+
 # The SysTick time base of CH32V30x (free-running counter, compare moved by the handler). The
 # stubs-systick-v30x directory gives <wch_device.h> with the SysTick registers as a host variable.
 add_executable(test-systick-v30x
