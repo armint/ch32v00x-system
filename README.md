@@ -109,8 +109,8 @@ toolchain file `cmake/gcc_riscv.cmake`. For all options, see
 
 ## Contributing
 
-All changes go to the `main` branch through merge requests. This includes
-bug fixes. Every merge request needs a review by someone other than its
+All changes go to the `main` branch through pull requests. This includes
+bug fixes. Every pull request needs a review by someone other than its
 author. The project has no releases yet. Only the tag `v0.0.0` exists.
 Use a commit of `main` in your submodule.
 
