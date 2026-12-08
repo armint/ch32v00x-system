@@ -49,7 +49,9 @@ namespace detail {
 // Inline, so that a build without LTO has no function call in each critical section. The WCH
 // __get_MSTATUS() and __set_MSTATUS() are not inline, and __disable_irq() has no "memory"
 // clobber, so these asm statements are also the compiler barriers of the section.
-inline uint32_t saveAndDisableInterrupts() {
+// always_inline: at -Os GCC keeps them out of line, and a call in an interrupt handler makes it
+// save all caller-saved registers, on an FPU core also the FPU ones. The code is rarely larger.
+[[gnu::always_inline]] inline uint32_t saveAndDisableInterrupts() {
    uint32_t state;
    asm volatile("csrr %0, mstatus" : "=r"(state) : : "memory");
    __disable_irq();
@@ -57,7 +59,7 @@ inline uint32_t saveAndDisableInterrupts() {
    return state;
 }
 
-inline void restoreInterrupts(uint32_t state) {
+[[gnu::always_inline]] inline void restoreInterrupts(uint32_t state) {
    asm volatile("csrw mstatus, %0" : : "r"(state) : "memory");
 }
 #else
@@ -71,11 +73,11 @@ class CriticalSection {
    uint32_t _state;
 
    public:
-   CriticalSection()
+   [[gnu::always_inline]] CriticalSection()
       : _state(detail::saveAndDisableInterrupts()) {
    }
 
-   ~CriticalSection() {
+   [[gnu::always_inline]] ~CriticalSection() {
       detail::restoreInterrupts(_state);
    }
 
