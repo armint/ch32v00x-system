@@ -35,8 +35,8 @@ On CH32V20X and CH32V30X, `delayuS()` (`delaybusywait.h`) counts the cycles
 of `hw::CycleCounter`. It calls `start()` first, so it also works before
 `SysTick_Config()`. The time does not change with the loop speed of the core,
 the flash wait states or interrupts during the delay. The cycle count is
-`usec` × the core clock in whole MHz, in 64 bits. A clock fraction below
-1 MHz is dropped. On CH32V00X, `delayuS()` is a busy loop for the QingKe V2
+`usec` × the core clock (HCLK) in whole kHz, in 64 bits. A clock fraction
+below 1 kHz is dropped. On CH32V00X, `delayuS()` is a busy loop for the QingKe V2
 core.
 
 ## Families

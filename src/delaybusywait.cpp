@@ -20,9 +20,11 @@ void delaymS(duration_t msec) {
 void delayuS(duration_t usec) {
    hw::CycleCounter::start();
    const uint64_t begin = hw::CycleCounter::count64();
-   // Exact for a core clock of whole MHz (all PLL settings of these families). A fraction below
-   // 1 MHz is dropped; that keeps the 64-bit division out of the image.
-   const uint64_t cycles = static_cast<uint64_t>(usec) * (SystemCoreClock / 1000000u);
+   // In kHz, because SystemCoreClock is HCLK and the AHB prescaler can make it less than 1 MHz.
+   // Whole milliseconds and the rest apart: no 64-bit division in the image. A fraction below
+   // 1 kHz is dropped.
+   const uint32_t kHz = SystemCoreClock / 1000u;
+   const uint64_t cycles = static_cast<uint64_t>(usec / 1000u) * kHz + (usec % 1000u) * kHz / 1000u;
    while(hw::CycleCounter::count64() - begin < cycles)
       ;
 }
