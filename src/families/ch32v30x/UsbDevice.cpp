@@ -123,9 +123,8 @@ void UsbDevice::begin(usb::EventCallback callback, void *context) {
    RCC->CFGR2 |= RCC_USBHSPLL;
    RCC->AHBPCENR |= RCC_USBHSEN;
 
-   // RST_SIE must be cleared by software (RM 22.2.1.1). delayuS() counts
-   // 6 cycles per loop; the V4F core needs fewer, so ask for more than the
-   // 10 us of the WCH examples.
+   // RST_SIE must be cleared by software (RM 22.2.1.1). The hold time is
+   // 10 us in the WCH examples; 50 us here as a margin.
    USBHSD->CONTROL = USBHS_UC_CLR_ALL | USBHS_UC_RESET_SIE;
    delayuS(50);
    USBHSD->CONTROL = 0;
