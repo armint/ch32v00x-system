@@ -26,5 +26,8 @@ extern SysTick_Type hostSysTick;
 inline void NVIC_EnableIRQ(IRQn_Type) {
 }
 
+// As in src/families/ch32v30x/system_ch32v30x.h
+extern uint32_t SystemCoreClock;
+
 // As in src/core_riscv.h
 extern "C" uint32_t SysTick_Config(uint32_t ticks);

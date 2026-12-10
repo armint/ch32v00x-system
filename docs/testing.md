@@ -6,7 +6,7 @@ Host tests run on the build machine. They do not need a board or the RISC-V tool
 They compile library sources with the native compiler (C++23).
 A stub `wch_device.h` replaces the device header.
 The stub gives the registers of one family as plain variables in memory.
-The GPIO tests use `stubs-<family>/`. The USB test uses `stubs-usb-v307/`. The SysTick test uses `stubs-systick-v30x/`. The Usart test uses `stubs-usart-v30x/`. The ADC tests use `stubs-adc-v00x/` and `stubs-adc-v20x-v30x/`. The AFIO and EXTI test uses `stubs-exti-v30x/`. The Flash test uses `stubs-flash-v30x/`. The Rcc test uses `stubs-rcc-v30x/`. The Dma test uses `stubs-dma-v30x/`. The Spi test uses `stubs-spi-v30x/`.
+The GPIO tests use `stubs-<family>/`. The USB test uses `stubs-usb-v307/`. The SysTick test and the delay test use `stubs-systick-v30x/`. The Usart test uses `stubs-usart-v30x/`. The ADC tests use `stubs-adc-v00x/` and `stubs-adc-v20x-v30x/`. The AFIO and EXTI test uses `stubs-exti-v30x/`. The Flash test uses `stubs-flash-v30x/`. The Rcc test uses `stubs-rcc-v30x/`. The Dma test uses `stubs-dma-v30x/`. The Spi test uses `stubs-spi-v30x/`.
 
 Run the tests:
 
@@ -75,6 +75,16 @@ The test also does not check the PFIC priority or the vector entry.
 - `hw::CycleCounter`: `count()` returns the low word of the counter, and a difference of two counts is correct across the wrap. `count64()` returns both words. `start()` does not change a counter that `SysTick_Config()` started. `start()` sets STCLK and STE on a stopped counter.
 
 The test does not check that the hardware counts past the compare value without auto reload, or the compare rule (equal, or greater or equal). The `clock-time` example of `ch32v00x-examples` checks them.
+
+`test-delay-v30x` tests `delayuS()` of CH32V30X (`src/delaybusywait.cpp`). The delay runs in a second thread, and the test sets the counter. It checks these items:
+
+- The delay still waits one cycle before the requested cycle count, and it ends at the count. The test waits until the delay thread runs before it moves the counter, and ctest stops the test after 30 s.
+- The count is correct across the carry of the low word, and for requests of more than 2^32 cycles, up to 2^32 − 1 µs.
+- `delayuS(0)` returns at once.
+- On a stopped counter, `delayuS()` starts it with STCLK and STE.
+- A core clock that is not whole MHz, and a core clock below 1 MHz, give the exact cycle count.
+
+The test does not check the real counter speed. A scope measurement on the board checks it.
 
 `test-usb-v307` tests the USBHS device driver of CH32V307
 (`src/families/ch32v30x/UsbDevice.cpp`, see [USB device driver](usb.md)).

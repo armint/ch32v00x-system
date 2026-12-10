@@ -180,6 +180,22 @@ target_compile_definitions(test-systick-v30x PRIVATE CH32V30x_D8C)
 target_compile_options(test-systick-v30x PRIVATE -Wall -Wextra -Werror)
 add_test(NAME systick-v30x COMMAND test-systick-v30x)
 
+# delayuS() of CH32V30x on hw::CycleCounter. The stubs-systick-v30x directory gives <wch_device.h>
+# with the SysTick registers as a host variable. The delay runs in a second thread.
+find_package(Threads REQUIRED)
+add_executable(test-delay-v30x
+        test_delay_v30x.cpp
+        ${_src}/delaybusywait.cpp)
+target_include_directories(test-delay-v30x PRIVATE
+        ${CMAKE_CURRENT_SOURCE_DIR}/stubs-systick-v30x
+        ${CMAKE_CURRENT_SOURCE_DIR}
+        ${_src})
+target_compile_definitions(test-delay-v30x PRIVATE CH32V30x_D8C)
+target_compile_options(test-delay-v30x PRIVATE -Wall -Wextra -Werror)
+target_link_libraries(test-delay-v30x PRIVATE Threads::Threads)
+add_test(NAME delay-v30x COMMAND test-delay-v30x)
+set_tests_properties(delay-v30x PROPERTIES TIMEOUT 30)
+
 # The shared Flash driver with the CH32V30x registers. The stubs-flash-v30x directory gives
 # <wch_device.h> with models of the FLASH registers and RCC_CFGR0 as host variables.
 add_executable(test-flash-v30x
