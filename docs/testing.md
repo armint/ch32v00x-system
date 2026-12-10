@@ -78,11 +78,11 @@ The test does not check that the hardware counts past the compare value without 
 
 `test-delay-v30x` tests `delayuS()` of CH32V30X (`src/delaybusywait.cpp`). The delay runs in a second thread, and the test sets the counter. It checks these items:
 
-- The delay still waits one cycle before the requested cycle count, and it ends at the count.
+- The delay still waits one cycle before the requested cycle count, and it ends at the count. The test waits until the delay thread runs before it moves the counter, and ctest stops the test after 30 s.
 - The count is correct across the carry of the low word, and for requests of more than 2^32 cycles, up to 2^32 − 1 µs.
 - `delayuS(0)` returns at once.
 - On a stopped counter, `delayuS()` starts it with STCLK and STE.
-- A core clock that is not whole MHz drops the fraction.
+- A core clock that is not whole MHz, and a core clock below 1 MHz, give the exact cycle count.
 
 The test does not check the real counter speed. A scope measurement on the board checks it.
 

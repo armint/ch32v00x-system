@@ -25,9 +25,9 @@ namespace {
 constexpr uint32_t ctlrSte = 1u << 0;
 constexpr uint32_t ctlrStclk = 1u << 2;
 
+// The delay thread can see a torn value (new low word, old high word) for a moment. Thus no step
+// of a test may cross the carry of the low word before its final step.
 void setCounter(uint64_t value) {
-   // Low word first, then high: the delay thread can see a torn value for a moment. count64()
-   // reads CNTH again, but the test writes the low word first, so the torn value is lower.
    hostSysTick.CNT = static_cast<uint32_t>(value);
    hostSysTick.CNTH = static_cast<uint32_t>(value >> 32);
 }
@@ -40,11 +40,16 @@ void settle() {
 // that it ends at begin + cycles.
 void checkDelay(uint64_t begin, duration_t usec, uint64_t cycles) {
    setCounter(begin);
+   std::atomic<bool> started{false};
    std::atomic<bool> done{false};
    std::thread t([&] {
+      started = true;
       delayuS(usec);
       done = true;
    });
+   while(!started) {
+      std::this_thread::yield();
+   }
    settle();
    CHECK(!done);
    setCounter(begin + cycles - 1);
@@ -61,7 +66,7 @@ int main() {
    hostSysTick.CTLR = ctlrStclk | ctlrSte; // as after SysTick_Config()
 
    checkDelay(1000, 200, 200ull * 144);                 // the VPP overlap of OpenMUPP v1
-   checkDelay(0x5'ffff'ff00ull, 10, 10ull * 144);       // across a carry of the low word
+   checkDelay(0x6'0000'0000ull - 10 * 144, 10, 10ull * 144); // ends on the carry of the low word
    checkDelay(7, 60'000'000, 60'000'000ull * 144);      // 60 s: more than 2^32 cycles
    checkDelay(7, 4'294'967'295u, 4'294'967'295ull * 144); // the largest request
 
@@ -75,10 +80,12 @@ int main() {
    checkDelay(0, 1, 144);
    CHECK(hostSysTick.CTLR == (ctlrStclk | ctlrSte));
 
-   // A core clock that is not whole MHz: the fraction is dropped (here 0.5 MHz).
+   // A core clock that is not whole MHz, and one below 1 MHz (96 MHz with HPRE /128).
    hostSysTick.CTLR = ctlrStclk | ctlrSte;
    SystemCoreClock = 72500000;
-   checkDelay(0, 100, 100ull * 72);
+   checkDelay(0, 100, 100ull * 72500 / 1000);
+   SystemCoreClock = 750000;
+   checkDelay(0, 1'234'567, 1'234'567ull * 750 / 1000);
 
    return failures;
 }

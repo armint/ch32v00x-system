@@ -194,6 +194,7 @@ target_compile_definitions(test-delay-v30x PRIVATE CH32V30x_D8C)
 target_compile_options(test-delay-v30x PRIVATE -Wall -Wextra -Werror)
 target_link_libraries(test-delay-v30x PRIVATE Threads::Threads)
 add_test(NAME delay-v30x COMMAND test-delay-v30x)
+set_tests_properties(delay-v30x PROPERTIES TIMEOUT 30)
 
 # The shared Flash driver with the CH32V30x registers. The stubs-flash-v30x directory gives
 # <wch_device.h> with models of the FLASH registers and RCC_CFGR0 as host variables.
